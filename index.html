@@ -272,6 +272,11 @@
     ];
     const ALL_CARD_IDS = Array.from({ length: 30 }, (_, i) => `P${String(i + 1).padStart(2, "0")}`);
     const PALETTES = [["#fef9c3","#111111"],["#fef08a","#111111"],["#fffef5","#111111"],["#fde047","#111111"]];
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBisL9nNOZcSd4FNLbNCAlTe8KTJU-gJv0",
+      projectId: "sansprejuge",
+      appId: "1:233138627834:web:61af8500760f122a855543"
+    };
     const $ = (id) => document.getElementById(id);
 
     const state = {
@@ -302,7 +307,7 @@
       el.textContent = msg;
       el.classList.remove("opacity-0");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.add("opacity-0"), 2200);
+      showToast._t = setTimeout(() => el.classList.add("opacity-0"), 2400);
     }
     function addLog(text) {
       state.history.unshift({ text, time: new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) });
@@ -459,16 +464,21 @@
         const app = getApps().length ? getApps()[0] : initializeApp(config);
         try { await authMod.signInAnonymously(authMod.getAuth(app)); } catch (_) {}
         const db = firestoreMod.getFirestore(app);
-        const appId = config.appId || "prejuge-web";
-        const docRef = firestoreMod.doc(db, "artifacts", appId, "public", "data", "rooms", state.roomCode);
+        const safeNs = String(config.projectId || "prejuge").replace(/[^a-zA-Z0-9_-]/g, "_");
+        const docRef = firestoreMod.doc(db, "rooms", `${safeNs}_${state.roomCode}`);
         state.cloud.unsubscribe?.();
-        state.cloud = { enabled: true, appId, db, docRef, sdk: firestoreMod, unsubscribe: firestoreMod.onSnapshot(docRef, s => s.exists() && applyRemoteSnapshot(s.data())) };
+        state.cloud = { enabled: true, appId: safeNs, db, docRef, sdk: firestoreMod, unsubscribe: firestoreMod.onSnapshot(docRef, s => s.exists() && applyRemoteSnapshot(s.data())) };
+        $("cloudConfigInput").value = JSON.stringify(config);
         $("cloudStatusBadge").textContent = "En ligne";
+        state.screenMode = "multi";
         renderBadges();
         renderQRCode();
         broadcast({ type: "sync_state", payload: snapshotForSync() });
         showToast("Salon relié en ligne !");
-      } catch (_) { showToast("Échec de connexion Firestore."); }
+      } catch (err) {
+        console.error(err);
+        showToast("Échec de connexion Firestore.");
+      }
     }
     function bindChannel() {
       state.channel?.close();
@@ -530,8 +540,25 @@
         state.screenMode = $("selectScreenMode").value;
         state.players = buildPlayers(state.playersCount, state.pseudo);
         state.cards = pickDeck(state.cardCount);
+        state.mysteryCardId = state.cards[0]?.id || "P01";
         $("setupModal").classList.add("hidden");
         renderAll();
+        broadcast({ type: "sync_state", payload: snapshotForSync() });
+      });
+      $("btnCopyLink").addEventListener("click", () => { navigator.clipboard?.writeText($("inviteLinkInput").value); showToast("Lien copié !"); });
+      $("btnShareInvite").addEventListener("click", () => navigator.share?.({ title: "PRÉJUGÉ", url: getInviteUrl() }).catch(() => {}));
+      $("btnJoinRoom").addEventListener("click", () => {
+        const m = ($("joinCodeInput").value || "").trim().match(/PREJ-[A-Z0-9]+/i);
+        if (!m) return;
+        state.roomCode = m[0].toUpperCase();
+        bindChannel();
+        if (state.cloud.enabled) {
+          connectCloudRelay($("cloudConfigInput").value || JSON.stringify(DEFAULT_FIREBASE_CONFIG));
+        }
+        broadcast({ type: "hello", name: state.pseudo });
+        renderBadges();
+        renderQRCode();
+        showToast("Salon rejoint : " + state.roomCode);
       });
       $("btnCopyLink").addEventListener("click", () => { navigator.clipboard?.writeText($("inviteLinkInput").value); showToast("Lien copié !"); });
       $("btnShareInvite").addEventListener("click", () => navigator.share?.({ title: "PRÉJUGÉ", url: getInviteUrl() }).catch(() => {}));
@@ -556,6 +583,20 @@
       bindChannel();
       initEvents();
       renderAll();
+
+      // Auto-connexion si le lien contient #cfg=... ou sinon config par défaut intégrée
+      if (window.location.hash && window.location.hash.includes("cfg=")) {
+        try {
+          const b64 = window.location.hash.split("cfg=")[1].split("&")[0].replace(/-/g, "+").replace(/_/g, "/");
+          const decoded = decodeURIComponent(escape(atob(b64)));
+          connectCloudRelay(decoded);
+        } catch (_) {
+          connectCloudRelay(JSON.stringify(DEFAULT_FIREBASE_CONFIG));
+        }
+      } else {
+        connectCloudRelay(JSON.stringify(DEFAULT_FIREBASE_CONFIG));
+      }
+
       if (params.get("join") === "1") {
         $("setupModal").classList.add("hidden");
         broadcast({ type: "hello", name: state.pseudo });
