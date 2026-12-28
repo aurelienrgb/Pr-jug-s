@@ -90,16 +90,9 @@
     </section>
 
     <aside class="lg:col-span-4 flex flex-col gap-2.5">
-      <div class="comic-panel p-2.5">
-        <div class="flex items-center justify-between mb-1.5">
-          <span class="text-xs font-black uppercase tracking-wider text-neutral-700">Tour de parole</span>
-          <span id="roundNumberBadge" class="text-xs font-black px-2 py-0.5 rounded-full bg-neutral-950 text-yellow-200">Manche 1</span>
-        </div>
-        <div id="playersBar" class="flex flex-wrap gap-1.5 mb-2"></div>
-        <div class="flex items-center justify-between text-xs bg-yellow-100 border border-neutral-950 rounded-lg px-2.5 py-1.5">
-          <span>Mystère : <strong id="mysteryOwnerLabel">Joueur 1</strong></span>
-          <button id="btnPassMystery" class="underline font-extrabold hover:opacity-70">Nouvelle manche</button>
-        </div>
+      <div class="comic-panel p-2.5 flex items-center justify-between">
+        <span id="roundNumberBadge" class="text-xs font-black px-2 py-0.5 rounded-full bg-neutral-950 text-yellow-200">Manche 1</span>
+        <button id="btnPassMystery" class="comic-btn bg-yellow-200 hover:bg-yellow-300 text-neutral-950 px-2.5 py-1 text-xs">Nouvelle manche</button>
       </div>
 
       <div class="comic-panel p-3.5 bg-[#fefce8]">
@@ -135,32 +128,17 @@
       </div>
       <div class="space-y-3 mb-4">
         <div>
-          <label class="block text-xs font-black uppercase mb-1">Ton pseudo</label>
-          <input id="inputPseudo" type="text" value="Joueur 1" maxlength="18" class="w-full px-3 py-2 rounded-xl border-2 border-neutral-900 bg-white font-semibold text-sm" />
+          <label class="block text-xs font-black uppercase mb-1">Nom de groupe</label>
+          <input id="inputPseudo" type="text" value="Groupe 1" maxlength="24" class="w-full px-3 py-2 rounded-xl border-2 border-neutral-900 bg-white font-semibold text-sm" />
         </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-xs font-black uppercase mb-1">Joueurs (1 = Robot)</label>
-            <select id="selectPlayersCount" class="w-full px-3 py-2 rounded-xl border-2 border-neutral-900 bg-white font-semibold text-sm">
-              <option value="1">1 + Robot</option>
-              <option value="2">2 joueurs</option>
-              <option value="3">3 joueurs</option>
-              <option value="4" selected>4 joueurs</option>
-              <option value="5">5 joueurs</option>
-              <option value="6">6 joueurs</option>
-              <option value="7">7 joueurs</option>
-              <option value="8">8 joueurs</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-black uppercase mb-1">Nombre de cartes</label>
-            <select id="selectCardCount" class="w-full px-3 py-2 rounded-xl border-2 border-neutral-900 bg-white font-semibold text-sm">
-              <option value="12">12 cartes</option>
-              <option value="16" selected>16 cartes</option>
-              <option value="20">20 cartes</option>
-              <option value="24">24 cartes</option>
-            </select>
-          </div>
+        <div>
+          <label class="block text-xs font-black uppercase mb-1">Nombre de cartes</label>
+          <select id="selectCardCount" class="w-full px-3 py-2 rounded-xl border-2 border-neutral-900 bg-white font-semibold text-sm">
+            <option value="12">12 cartes</option>
+            <option value="16" selected>16 cartes</option>
+            <option value="20">20 cartes</option>
+            <option value="24">24 cartes</option>
+          </select>
         </div>
         <div>
           <label class="block text-xs font-black uppercase mb-1">Écrans</label>
@@ -228,7 +206,7 @@
         </div>
       </div>
       <div class="bg-neutral-50 border-2 border-neutral-900 rounded-xl p-3 mb-3">
-        <div class="text-xs font-black uppercase mb-1.5">Joueurs dans le salon</div>
+        <div class="text-xs font-black uppercase mb-1.5">Groupes dans le salon</div>
         <ul id="lobbyMembersList" class="space-y-1 text-xs font-semibold"></ul>
       </div>
       <div class="bg-amber-50/70 border-2 border-neutral-900 rounded-xl p-3 space-y-2">
@@ -261,14 +239,14 @@
 
   <script>
     const QUESTIONS = [
-      ["Style", "A-t-il l’air de ne jamais regarder la météo avant de s’habiller ?"],
-      ["Ambiance", "Est-ce la personne qui commande la même chose au restaurant depuis 2016 ?"],
-      ["Travail", "A-t-il l’air de répondre « comme convenu » avec un sourire crispé ?"],
-      ["Social", "Est-ce quelqu’un qui arrive 12 minutes en avance à un apéro ?"],
-      ["Culture", "A-t-il déjà débattu 40 minutes sur un classement de pizzas ?"],
-      ["Style", "Porte-t-il des chaussettes assorties à son humeur du jour ?"],
-      ["Quotidien", "A-t-il l’air de savoir exactement où se trouve le chargeur perdu ?"],
-      ["Social", "Est-ce le premier à proposer un tableur pour organiser un week-end ?"]
+      ["Style", "A-t-il l’air de ne jamais regarder la météo avant de s’habiller ?", "ceux qui regardent la météo avant de s’habiller", "ceux qui ne regardent jamais la météo avant de s’habiller"],
+      ["Ambiance", "Est-ce la personne qui commande la même chose au restaurant depuis 2016 ?", "ceux qui ne commandent pas la même chose au restaurant", "ceux qui commandent toujours la même chose au restaurant"],
+      ["Travail", "A-t-il l’air de répondre « comme convenu » avec un sourire crispé ?", "ceux qui ne répondent pas « comme convenu » avec un sourire crispé", "ceux qui répondent « comme convenu » avec un sourire crispé"],
+      ["Social", "Est-ce quelqu’un qui arrive 12 minutes en avance à un apéro ?", "ceux qui n’arrivent pas en avance à un apéro", "ceux qui arrivent 12 minutes en avance à un apéro"],
+      ["Culture", "A-t-il déjà débattu 40 minutes sur un classement de pizzas ?", "ceux qui n’ont jamais débattu sur un classement de pizzas", "ceux qui ont déjà débattu sur un classement de pizzas"],
+      ["Style", "Porte-t-il des chaussettes assorties à son humeur du jour ?", "ceux qui ne portent pas de chaussettes assorties à leur humeur", "ceux qui portent des chaussettes assorties à leur humeur"],
+      ["Quotidien", "A-t-il l’air de savoir exactement où se trouve le chargeur perdu ?", "ceux qui ne savent pas où se trouve le chargeur perdu", "ceux qui savent exactement où se trouve le chargeur perdu"],
+      ["Social", "Est-ce le premier à proposer un tableur pour organiser un week-end ?", "ceux qui ne proposent pas de tableur pour un week-end", "ceux qui proposent un tableur pour un week-end"]
     ];
     const ALL_CARD_IDS = Array.from({ length: 30 }, (_, i) => `P${String(i + 1).padStart(2, "0")}`);
     const PALETTES = [["#fef9c3","#111111"],["#fef08a","#111111"],["#fffef5","#111111"],["#fde047","#111111"]];
@@ -282,7 +260,7 @@
     const state = {
       roomCode: "PREJ-" + Math.random().toString(36).slice(2, 6).toUpperCase(),
       screenMode: "single",
-      pseudo: "Joueur 1",
+      pseudo: "Groupe 1",
       playersCount: 4,
       cardCount: 16,
       players: [],
@@ -290,6 +268,7 @@
       mysteryIndex: 0,
       mysteryCardId: "P01",
       mysteryRevealed: false,
+      mysteryUsedThisRound: false,
       round: 1,
       interactMode: "flip",
       cards: [],
@@ -323,7 +302,7 @@
     function buildPlayers(count, pseudo) {
       const list = Array.from({ length: count }, (_, i) => ({
         id: "p" + i,
-        name: i === 0 ? (pseudo || "Joueur 1") : `Joueur ${i + 1}`,
+        name: i === 0 ? (pseudo || "Groupe 1") : `Groupe ${i + 1}`,
         isRobot: false,
         score: 0,
         ready: i === 0
@@ -335,7 +314,7 @@
       return [...ALL_CARD_IDS].sort(() => Math.random() - 0.5).slice(0, cardCount).map(id => ({ id, flipped: false, sursis: false }));
     }
     function getCardVisualHTML(cardId, compact = false) {
-      if (state.customSprites[cardId]) return `<img src="${state.customSprites[cardId]}" alt="${cardId}" class="w-full h-full object-contain bg-[#fffdf8]" />`;
+      if (state.customSprites[cardId]) return `<img src="${state.customSprites[cardId]}" alt="${cardId}" class="w-full h-full object-contain object-center bg-[#fffdf8] p-0.5" />`;
       const num = parseInt(cardId.slice(1), 10) || 1;
       const [bg, fg] = PALETTES[num % PALETTES.length];
       return `<div class="w-full h-full flex flex-col items-center justify-between p-1.5" style="background:${bg};color:${fg}"><span class="text-[9px] font-black opacity-75">PRÉJUGÉ</span><span class="${compact ? "text-base" : "text-xl sm:text-2xl"} font-black">${cardId}</span><span class="text-[9px] font-bold opacity-70">PROFIL</span></div>`;
@@ -348,7 +327,7 @@
       else if (n <= 20) grid.className = "grid grid-cols-4 sm:grid-cols-5 gap-1.5";
       else grid.className = "grid grid-cols-4 sm:grid-cols-6 gap-1.5";
 
-      const heightClass = n <= 16 ? "h-[16vh] min-h-[78px] max-h-[118px]" : "h-[14vh] min-h-[68px] max-h-[96px]";
+      const heightClass = n <= 16 ? "h-[20vh] min-h-[110px] max-h-[165px]" : "h-[16vh] min-h-[90px] max-h-[135px]";
       grid.innerHTML = state.cards.map(c => `
         <div class="card-scene ${heightClass}">
           <button type="button" data-card-id="${c.id}" class="card-card relative w-full h-full text-left ${c.flipped ? "is-flipped" : ""} ${c.sursis ? "is-sursis" : ""}">
@@ -362,88 +341,111 @@
       $("remainingCounter").textContent = `${rem} restante${rem > 1 ? "s" : ""}`;
     }
     function renderPlayers() {
-      $("playersBar").innerHTML = state.players.map((p, idx) => `
-        <button type="button" class="px-2.5 py-1 rounded-xl border-2 border-neutral-900 text-xs font-extrabold ${idx === state.turnIndex ? "bg-amber-300 shadow-[2px_2px_0_#171717]" : "bg-white"}">
-          ${p.isRobot ? "🤖" : "👤"} ${p.name} ${idx === state.mysteryIndex ? `<span class="text-[10px] bg-neutral-900 text-amber-300 px-1 rounded">M</span>` : ""}
-        </button>`).join("");
-      $("mysteryOwnerLabel").textContent = state.players[state.mysteryIndex]?.name || "Joueur 1";
-      $("roundNumberBadge").textContent = `Manche ${state.round}`;
-    }
-    function renderQuestion() {
-      const [theme, text] = QUESTIONS[state.questionIndex % QUESTIONS.length];
-      $("questionTheme").textContent = theme;
-      $("questionText").textContent = text;
-      $("questionCount").textContent = `${(state.questionIndex % QUESTIONS.length) + 1} / ${QUESTIONS.length}`;
-    }
-    function getShortInviteUrl() {
-      const url = new URL(window.location.href);
-      url.hash = "";
-      url.searchParams.set("room", state.roomCode);
-      url.searchParams.set("join", "1");
-      return url.toString();
-    }
-    function getInviteUrl() {
-      const url = new URL(getShortInviteUrl());
-      const parsed = parseFirebaseConfigInput($("cloudConfigInput")?.value);
-      if (state.cloud.enabled && parsed && parsed.apiKey && parsed.projectId) {
-        const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(parsed)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-        url.hash = "cfg=" + b64;
+      const badge = $("roundNumberBadge");
+      if (badge) badge.textContent = `Manche ${state.round}`;
+      const btnMystery = $("btnOpenMystery");
+      if (btnMystery) {
+        btnMystery.disabled = state.mysteryUsedThisRound;
+        btnMystery.classList.toggle("opacity-50", state.mysteryUsedThisRound);
+        btnMystery.classList.toggle("cursor-not-allowed", state.mysteryUsedThisRound);
+        btnMystery.textContent = state.mysteryUsedThisRound ? "🕵️ Mystère (choisi)" : "🕵️ Mystère";
       }
-      return url.toString();
     }
     function renderBadges() {
-      $("roomBadge").textContent = `Salon: ${state.roomCode}`;
-      $("qrRoomCode").textContent = state.roomCode;
-      $("modeBadge").textContent = state.screenMode === "multi" ? "Multi-écrans" : "1 écran";
-      $("inviteLinkInput").value = getInviteUrl();
+      if ($("roomBadge")) $("roomBadge").textContent = `Salon: ${state.roomCode}`;
+      if ($("modeBadge")) $("modeBadge").textContent = state.screenMode === "multi" ? "Multi-écrans" : "1 écran";
+    }
+    function renderQuestion() {
+      const [theme, text] = QUESTIONS[state.questionIndex % QUESTIONS.length] || ["Thème", ""];
+      if ($("questionTheme")) $("questionTheme").textContent = theme;
+      if ($("questionText")) $("questionText").textContent = text;
+      if ($("questionCount")) $("questionCount").textContent = `${(state.questionIndex % QUESTIONS.length) + 1} / ${QUESTIONS.length}`;
     }
     function renderLobbyMembers() {
-      $("lobbyMembersList").innerHTML = state.players.map(p => `
-        <li class="flex items-center justify-between bg-white border border-neutral-200 rounded-lg px-2.5 py-1">
-          <span>${p.isRobot ? "🤖" : "👤"} ${p.name}</span>
-          <span class="text-[11px] ${p.ready ? "text-emerald-700" : "text-amber-700"}">${p.ready ? "Prêt" : "En attente"}</span>
-        </li>`).join("");
+      const ul = $("lobbyMembersList");
+      if (!ul) return;
+      ul.innerHTML = (state.players || []).map(p => `
+        <li class="flex items-center justify-between bg-white border border-neutral-200 rounded-lg px-2.5 py-1.5">
+          <span>👤 ${p.name}</span>
+          <span class="text-[11px] font-bold ${p.ready ? "text-emerald-700" : "text-neutral-400"}">${p.ready ? "Prêt" : "En attente"}</span>
+        </li>
+      `).join("");
     }
-    function renderQRCode() {
-      const el = $("qrContainer");
-      const qrUrl = $("qrShortOnly")?.checked ? getShortInviteUrl() : getInviteUrl();
-      el.innerHTML = "";
-      $("qrDecodedPreview").textContent = qrUrl;
-      if (typeof QRCode !== "undefined") {
+    function getInviteUrl() {
+      const base = `${window.location.origin}${window.location.pathname}`;
+      const url = new URL(base);
+      url.searchParams.set("room", state.roomCode);
+      url.searchParams.set("join", "1");
+      if (!($("qrShortOnly")?.checked) && state.cloud.enabled) {
         try {
-          new QRCode(el, { text: qrUrl, width: 144, height: 144, colorDark: "#171717", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.L });
-          $("qrHint").textContent = "Scan direct vers le salon";
-          return;
+          const raw = $("cloudConfigInput")?.value || JSON.stringify(DEFAULT_FIREBASE_CONFIG);
+          const b64 = btoa(unescape(encodeURIComponent(raw))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+          url.hash = `cfg=${b64}`;
         } catch (_) {}
       }
-      el.innerHTML = `<div class="text-[11px] font-mono p-3 text-center">${state.roomCode}</div>`;
+      return url.toString();
     }
-    function renderAll() { renderBadges(); renderPlayers(); renderGrid(); renderQuestion(); renderHistory(); renderLobbyMembers(); }
-
+    function renderQRCode() {
+      const container = $("qrContainer");
+      if (!container) return;
+      const inviteUrl = getInviteUrl();
+      if ($("inviteLinkInput")) $("inviteLinkInput").value = inviteUrl;
+      if ($("qrRoomCode")) $("qrRoomCode").textContent = state.roomCode;
+      if ($("qrDecodedPreview")) $("qrDecodedPreview").textContent = inviteUrl;
+      if ($("qrHint")) $("qrHint").textContent = state.cloud.enabled ? "Scan direct vers le salon en ligne" : "Mode local";
+      container.innerHTML = "";
+      if (typeof QRCode !== "undefined") {
+        new QRCode(container, {
+          text: inviteUrl,
+          width: 144,
+          height: 144,
+          colorDark: "#111111",
+          colorLight: "#ffffff",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
+    }
+    function renderAll() {
+      renderBadges();
+      renderGrid();
+      renderPlayers();
+      renderQuestion();
+      renderHistory();
+      renderLobbyMembers();
+    }
     function parseFirebaseConfigInput(raw) {
-      let text = String(raw || "").trim();
-      if (!text) return null;
-      text = text.replace(/^(?:export\s+default\s+|(?:const|let|var)\s+[a-zA-Z0-9_$]+\s*=\s*)/i, "").replace(/;\s*$/, "").trim();
-      const m = text.match(/\{[\s\S]*\}/);
-      if (m) text = m[0];
-      try { return JSON.parse(text); } catch (_) {}
-      const norm = text.replace(/\/\/[^\n]*/g, "").replace(/([{,]\s*)([a-zA-Z0-9_$-]+)\s*:/g, '$1"$2":').replace(/'([^']*)'/g, '"$1"').replace(/,\s*([}\]])/g, "$1");
-      try { return JSON.parse(norm); } catch (_) { return null; }
+      if (!raw) return null;
+      try { return JSON.parse(raw); } catch (_) { return null; }
     }
-
     function snapshotForSync() {
-      return { round: state.round, turnIndex: state.turnIndex, mysteryIndex: state.mysteryIndex, questionIndex: state.questionIndex, cards: state.cards, history: state.history };
+      return {
+        roomCode: state.roomCode,
+        screenMode: state.screenMode,
+        round: state.round,
+        interactMode: state.interactMode,
+        cards: state.cards,
+        questionIndex: state.questionIndex,
+        history: state.history,
+        mysteryCardId: state.mysteryCardId,
+        mysteryUsedThisRound: state.mysteryUsedThisRound,
+        cardCount: state.cardCount
+      };
     }
     function broadcast(msg) {
-      const payload = { ...msg, roomCode: state.roomCode, senderId: state.clientId };
-      try { state.channel?.postMessage(payload); } catch (_) {}
+      try {
+        state.channel?.postMessage({ ...msg, senderId: state.clientId });
+      } catch (_) {}
       if (state.cloud.enabled && state.cloud.docRef && state.cloud.sdk) {
-        state.cloud.sdk.setDoc(state.cloud.docRef, {
-          updatedAt: Date.now(),
-          senderId: state.clientId,
-          members: state.players,
-          ...(msg.type === "sync_state" ? { gameState: msg.payload } : {})
-        }, { merge: true }).catch(() => {});
+        state.cloud.sdk.setDoc(
+          state.cloud.docRef,
+          {
+            senderId: state.clientId,
+            updatedAt: Date.now(),
+            members: state.players,
+            gameState: msg.payload || snapshotForSync()
+          },
+          { merge: true }
+        ).catch(() => {});
       }
     }
     function applyRemoteSnapshot(data) {
@@ -497,36 +499,141 @@
       }
     }
 
+    function sliceSpriteSheet(img, cols = 5, rows = 2) {
+      const sprites = [];
+      const naturalW = img.naturalWidth;
+      const naturalH = img.naturalHeight;
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const sx0 = Math.round((c * naturalW) / cols);
+          const sy0 = Math.round((r * naturalH) / rows);
+          const sx1 = Math.round(((c + 1) * naturalW) / cols);
+          const sy1 = Math.round(((r + 1) * naturalH) / rows);
+          const sw = Math.max(1, sx1 - sx0);
+          const sh = Math.max(1, sy1 - sy0);
+          const insetX = Math.floor(sw * 0.01);
+          const insetY = Math.floor(sh * 0.01);
+          const cw = Math.max(1, sw - insetX * 2);
+          const ch = Math.max(1, sh - insetY * 2);
+          canvas.width = cw;
+          canvas.height = ch;
+          ctx.clearRect(0, 0, cw, ch);
+          ctx.drawImage(img, sx0 + insetX, sy0 + insetY, cw, ch, 0, 0, cw, ch);
+          sprites.push(canvas.toDataURL("image/png"));
+        }
+      }
+      return sprites;
+    }
+
+    function handleSheetFiles(files) {
+      const list = Array.from(files || []).filter(f => f.type.startsWith("image/"));
+      if (!list.length) return;
+      let nextIdx = 0;
+      let loaded = 0;
+      list.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const cols = img.naturalWidth >= img.naturalHeight * 1.6 ? 5 : 4;
+            const rows = 2;
+            const slices = sliceSpriteSheet(img, cols, rows);
+            slices.forEach((dataUrl) => {
+              if (nextIdx < ALL_CARD_IDS.length) {
+                state.customSprites[ALL_CARD_IDS[nextIdx]] = dataUrl;
+                nextIdx++;
+              }
+            });
+            loaded++;
+            if (loaded === list.length) {
+              renderGrid();
+              showToast(`${nextIdx} cartes importées !`);
+            }
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
     function initEvents() {
+      $("sheetInput")?.addEventListener("change", (e) => {
+        handleSheetFiles(e.target.files);
+        e.target.value = "";
+      });
       document.querySelectorAll(".interact-btn").forEach(b => b.addEventListener("click", () => { state.interactMode = b.dataset.interact; showToast("Mode : " + b.textContent.trim()); }));
       $("cardsGrid").addEventListener("click", (e) => {
         const btn = e.target.closest("[data-card-id]");
         if (!btn) return;
         const c = state.cards.find(x => x.id === btn.dataset.cardId);
         if (!c) return;
-        if (state.interactMode === "flip") c.flipped = !c.flipped;
-        else if (state.interactMode === "sursis") c.sursis = !c.sursis;
-        else if (state.interactMode === "accuse") {
-          if (c.id === state.mysteryCardId) { showToast(`Bravo ! ${c.id} était le Mystère !`); state.round += 1; state.cards = pickDeck(state.cardCount); }
-          else { c.flipped = true; showToast("Raté !"); }
+        if (state.interactMode === "flip") {
+          const remainingBefore = state.cards.filter(x => !x.flipped).length;
+          c.flipped = !c.flipped;
+          if (c.flipped && c.id === state.mysteryCardId) {
+            if (remainingBefore === 1) {
+              showToast(`WINNER pour ${state.pseudo || "le groupe"} — GAME OVER pour le Mystère !`);
+            } else {
+              showToast(`GAME OVER pour ${state.pseudo || "le groupe"} — WINNER pour le Mystère !`);
+            }
+          } else if (c.flipped) {
+            const remainingCards = state.cards.filter(x => !x.flipped);
+            if (remainingCards.length === 1 && remainingCards[0].id === state.mysteryCardId) {
+              showToast(`WINNER pour ${state.pseudo || "le groupe"} — GAME OVER pour le Mystère !`);
+            }
+          }
+        } else if (state.interactMode === "sursis") {
+          c.sursis = !c.sursis;
+        } else if (state.interactMode === "accuse") {
+          if (c.id === state.mysteryCardId) {
+            showToast(`WINNER pour ${state.pseudo || "le groupe"} — GAME OVER pour le Mystère !`);
+            state.round += 1;
+            state.mysteryUsedThisRound = false;
+            state.cards = pickDeck(state.cardCount);
+          } else {
+            c.flipped = true;
+            showToast("Raté !");
+          }
         }
+        renderPlayers();
         renderGrid();
         broadcast({ type: "sync_state", payload: snapshotForSync() });
       });
       $("btnResetFlips").addEventListener("click", () => { state.cards.forEach(c => { c.flipped = false; c.sursis = false; }); renderGrid(); });
-      const ans = (v) => { addLog(`${state.players[state.turnIndex]?.name || "Joueur"} → ${v ? "OUI" : "NON"}`); state.questionIndex = (state.questionIndex + 1) % QUESTIONS.length; state.turnIndex = (state.turnIndex + 1) % state.players.length; renderQuestion(); renderPlayers(); broadcast({ type: "sync_state", payload: snapshotForSync() }); };
+      const ans = (v) => {
+        const q = QUESTIONS[state.questionIndex % QUESTIONS.length] || ["Thème", "", "", ""];
+        const toEliminate = v ? (q[2] || "les profils qui ne correspondent pas") : (q[3] || "les profils qui correspondent");
+        const msg = `Donc il faut éliminer ${toEliminate}.`;
+        showToast(msg);
+        addLog(`${state.pseudo || "Groupe"} → ${v ? "OUI" : "NON"} — ${msg}`);
+        state.questionIndex = (state.questionIndex + 1) % QUESTIONS.length;
+        renderQuestion();
+        broadcast({ type: "sync_state", payload: snapshotForSync() });
+      };
       $("btnAnswerYes").addEventListener("click", () => ans(true));
       $("btnAnswerNo").addEventListener("click", () => ans(false));
       $("btnNextQuestion").addEventListener("click", () => { state.questionIndex = (state.questionIndex + 1) % QUESTIONS.length; renderQuestion(); });
-      $("btnPassMystery").addEventListener("click", () => { state.round += 1; state.mysteryIndex = (state.mysteryIndex + 1) % state.players.length; state.cards = pickDeck(state.cardCount); renderAll(); });
+      $("btnPassMystery").addEventListener("click", () => { state.round += 1; state.mysteryUsedThisRound = false; state.cards = pickDeck(state.cardCount); renderAll(); broadcast({ type: "sync_state", payload: snapshotForSync() }); });
       $("btnOpenSetup").addEventListener("click", () => $("setupModal").classList.remove("hidden"));
       $("btnCloseSetup").addEventListener("click", () => $("setupModal").classList.add("hidden"));
       $("btnOpenRules").addEventListener("click", () => $("rulesModal").classList.remove("hidden"));
       $("btnCloseRules").addEventListener("click", () => $("rulesModal").classList.add("hidden"));
       $("btnOpenMystery").addEventListener("click", () => {
-        $("mysteryContent").innerHTML = `<div class="grid grid-cols-4 sm:grid-cols-6 gap-2">${state.cards.map(c => `<button type="button" data-pick="${c.id}" class="h-24 rounded-xl border-2 ${c.id === state.mysteryCardId ? "border-rose-600" : "border-neutral-900"} overflow-hidden">${getCardVisualHTML(c.id, true)}</button>`).join("")}</div>`;
+        if (state.mysteryUsedThisRound) {
+          showToast("Mystère déjà choisi pour cette manche !");
+          return;
+        }
+        $("mysteryContent").innerHTML = `<div class="grid grid-cols-4 sm:grid-cols-6 gap-2">${state.cards.map(c => `<button type="button" data-pick="${c.id}" class="h-24 rounded-xl border-2 border-neutral-900 overflow-hidden">${getCardVisualHTML(c.id, true)}</button>`).join("")}</div>`;
         $("mysteryModal").classList.remove("hidden");
-        $("mysteryContent").querySelectorAll("[data-pick]").forEach(btn => btn.addEventListener("click", () => { state.mysteryCardId = btn.dataset.pick; showToast("Mystère choisi : " + state.mysteryCardId); $("mysteryModal").classList.add("hidden"); }));
+        $("mysteryContent").querySelectorAll("[data-pick]").forEach(btn => btn.addEventListener("click", () => {
+          state.mysteryCardId = btn.dataset.pick;
+          state.mysteryUsedThisRound = true;
+          renderPlayers();
+          $("mysteryModal").classList.add("hidden");
+          broadcast({ type: "sync_state", payload: snapshotForSync() });
+        }));
       });
       $("btnCloseMystery").addEventListener("click", () => $("mysteryModal").classList.add("hidden"));
       const openLobby = () => { renderBadges(); renderQRCode(); renderLobbyMembers(); $("lobbyModal").classList.remove("hidden"); };
@@ -534,13 +641,13 @@
       $("btnOpenLobbyFromSetup").addEventListener("click", () => { $("setupModal").classList.add("hidden"); openLobby(); });
       $("btnCloseLobby").addEventListener("click", () => $("lobbyModal").classList.add("hidden"));
       $("btnStartGame").addEventListener("click", () => {
-        state.pseudo = ($("inputPseudo").value || "Joueur 1").trim();
-        state.playersCount = parseInt($("selectPlayersCount").value, 10) || 4;
+        state.pseudo = ($("inputPseudo").value || "Groupe 1").trim();
         state.cardCount = parseInt($("selectCardCount").value, 10) || 16;
         state.screenMode = $("selectScreenMode").value;
-        state.players = buildPlayers(state.playersCount, state.pseudo);
+        state.players = [{ id: state.clientId, name: state.pseudo, isRobot: false, score: 0, ready: state.ready }];
         state.cards = pickDeck(state.cardCount);
         state.mysteryCardId = state.cards[0]?.id || "P01";
+        state.mysteryUsedThisRound = false;
         $("setupModal").classList.add("hidden");
         renderAll();
         broadcast({ type: "sync_state", payload: snapshotForSync() });
@@ -559,14 +666,6 @@
         renderBadges();
         renderQRCode();
         showToast("Salon rejoint : " + state.roomCode);
-      });
-      $("btnCopyLink").addEventListener("click", () => { navigator.clipboard?.writeText($("inviteLinkInput").value); showToast("Lien copié !"); });
-      $("btnShareInvite").addEventListener("click", () => navigator.share?.({ title: "PRÉJUGÉ", url: getInviteUrl() }).catch(() => {}));
-      $("btnJoinRoom").addEventListener("click", () => {
-        const m = ($("joinCodeInput").value || "").trim().match(/PREJ-[A-Z0-9]+/i);
-        if (!m) return;
-        state.roomCode = m[0].toUpperCase();
-        bindChannel(); broadcast({ type: "hello", name: state.pseudo }); renderBadges(); renderQRCode();
       });
       $("btnToggleReady").addEventListener("click", () => { state.ready = !state.ready; if (state.players[0]) state.players[0].ready = state.ready; renderLobbyMembers(); broadcast({ type: "hello", name: state.pseudo }); });
       $("qrShortOnly").addEventListener("change", renderQRCode);
