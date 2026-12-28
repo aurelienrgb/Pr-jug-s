@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRÉJUGÉ — Jeu de société interactif</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg-cream: #fefce8;
+      --bg-paper: #fef9c3;
+      --ink: #111111;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg-cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .font-question { font-family: "Fraunces", Georgia, serif; }
+    .comic-panel {
+      background: #fffef5;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 3px 3px 0px var(--ink);
+    }
+    .comic-btn {
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      box-shadow: 2px 2px 0px var(--ink);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+    }
+    .comic-btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0px var(--ink); }
+    .comic-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0px var(--ink); }
+    .card-scene { perspective: 900px; }
+    .card-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .card-card.is-flipped .card-inner { transform: rotateY(180deg); }
+    .card-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 10px; border: 2px solid var(--ink); overflow: hidden; }
+    .card-back { transform: rotateY(180deg); background: #111111; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fef08a; }
+    .card-card.is-sursis .card-front { outline: 3px solid #111111; box-shadow: 0 0 0 2px #fde047; }
+    .thin-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: rgba(17,17,17,0.3); border-radius: 999px; }
+  </style>
+</head>
+<body class="p-2 sm:p-3">
+  <header class="max-w-7xl mx-auto mb-2.5 comic-panel px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-3">
+      <div class="bg-neutral-950 text-yellow-200 font-black tracking-tight px-3 py-1 rounded-lg border-2 border-neutral-950 text-base sm:text-lg">PRÉJUGÉ</div>
+      <div class="hidden sm:flex items-center gap-2 text-xs font-bold text-neutral-900">
+        <span id="roomBadge" class="px-2 py-0.5 rounded-md bg-yellow-100 border border-neutral-950">Salon: PREJ-0000</span>
+        <span id="modeBadge" class="px-2 py-0.5 rounded-md bg-white border border-neutral-950">1 écran</span>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-1.5">
+      <label class="comic-btn bg-yellow-200 hover:bg-yellow-300 text-neutral-950 px-2.5 py-1 text-xs flex items-center gap-1">
+        📁 Mes planches
+        <input id="sheetInput" type="file" accept="image/*" multiple class="hidden" />
+      </label>
+      <button id="btnOpenMystery" class="comic-btn bg-white hover:bg-yellow-100 text-neutral-950 px-2.5 py-1 text-xs">🕵️ Mystère</button>
+      <button id="btnOpenLobby" class="comic-btn bg-white hover:bg-yellow-100 text-neutral-950 px-2.5 py-1 text-xs">🔗 Salon / QR</button>
+      <button id="btnOpenSetup" class="comic-btn bg-white hover:bg-yellow-100 text-neutral-950 px-2.5 py-1 text-xs">⚙️ Partie</button>
+      <button id="btnOpenRules" class="comic-btn bg-neutral-950 text-yellow-200 px-2.5 py-1 text-xs">?</button>
+    </div>
+  </header>
+
+  <main id="appRoot" class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-start">
+    <section class="lg:col-span-8 comic-panel p-2 sm:p-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div class="flex items-center gap-1.5">
+          <button data-interact="flip" class="interact-btn comic-btn bg-neutral-950 text-yellow-200 px-2.5 py-1 text-xs">Retourner</button>
+          <button data-interact="sursis" class="interact-btn comic-btn bg-yellow-200 text-neutral-950 px-2.5 py-1 text-xs">Sursis</button>
+          <button data-interact="accuse" class="interact-btn comic-btn bg-white text-neutral-950 px-2.5 py-1 text-xs">Accuser</button>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-bold">
+          <span id="remainingCounter" class="px-2 py-0.5 rounded-md bg-yellow-100 border border-neutral-950">16 restantes</span>
+          <button id="btnResetFlips" class="comic-btn bg-white px-2 py-1 text-xs">Tout relever</button>
+        </div>
+      </div>
+      <div id="cardsGrid" class="grid grid-cols-4 gap-1.5 sm:gap-2"></div>
+    </section>
+
+    <aside class="lg:col-span-4 flex flex-col gap-2.5">
+      <div class="comic-panel p-2.5">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs font-black uppercase tracking-wider text-neutral-700">Tour de parole</span>
+          <span id="roundNumberBadge" class="text-xs font-black px-2 py-0.5 rounded-full bg-neutral-950 text-yellow-200">Manche 1</span>
+        </div>
+        <div id="playersBar" class="flex flex-wrap gap-1.5 mb-2"></div>
+        <div class="flex items-center justify-between text-xs bg-yellow-100 border border-neutral-950 rounded-lg px-2.5 py-1.5">
+          <span>Mystère : <strong id="mysteryOwnerLabel">Joueur 1</strong></span>
+          <button id="btnPassMystery" class="underline font-extrabold hover:opacity-70">Nouvelle manche</button>
+        </div>
+      </div>
+
+      <div class="comic-panel p-3.5 bg-[#fefce8]">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span id="questionTheme" class="text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-yellow-200 text-neutral-950 border border-neutral-950">Thème</span>
+          <span id="questionCount" class="text-xs font-bold text-neutral-600">1 / 80</span>
+        </div>
+        <p id="questionText" class="font-question text-lg sm:text-xl leading-snug text-neutral-950 min-h-[4.5rem] flex items-center">Prêt à lancer la première question ?</p>
+        <div class="mt-3 pt-2.5 border-t border-dashed border-neutral-900/40 flex flex-wrap items-center gap-2">
+          <button id="btnAnswerYes" class="flex-1 comic-btn bg-neutral-950 hover:bg-neutral-800 text-yellow-200 py-2 text-sm">OUI (O)</button>
+          <button id="btnAnswerNo" class="flex-1 comic-btn bg-white hover:bg-yellow-100 text-neutral-950 py-2 text-sm">NON (N)</button>
+          <button id="btnNextQuestion" class="w-full comic-btn bg-yellow-200 hover:bg-yellow-300 text-neutral-950 py-1.5 text-sm">Question suivante (Espace) →</button>
+        </div>
+      </div>
+
+      <div class="comic-panel p-2.5">
+        <div class="text-xs font-black uppercase tracking-wider text-neutral-700 mb-1.5">Historique</div>
+        <ul id="historyList" class="space-y-1 text-xs max-h-32 overflow-y-auto thin-scroll pr-1"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[90] pointer-events-none opacity-0 transition-opacity duration-200 comic-panel bg-neutral-950 text-amber-200 px-4 py-2 text-sm font-bold"></div>
+
+  <div id="setupModal" class="fixed inset-0 z-50 bg-neutral-950/70 flex items-center justify-center p-3">
+    <div class="comic-panel max-w-lg w-full p-5">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <div class="text-xs font-black uppercase tracking-widest text-rose-600">Bienvenue dans</div>
+          <h1 class="text-3xl font-black tracking-tight">PRÉJUGÉ</h1>
+        </div>
+        <button id="btnCloseSetup" class="comic-btn bg-white px-2.5 py-1 text-xs">✕</button>
+      </div>
+      <div class="space-y-3 mb-4">
+        <div>
+          <label class="block text-xs font-black uppercase mb-1">Ton pseudo</label>
+          <input id="inputPseudo" type="text" value="Joueur 1" maxlength="18" class="w-full px-3 py-2 rounded-xl border-2 border-neutral-900 bg-white font-semibold text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-black uppercase mb-1">Joueurs (1 = Robot)</label>
+            <select id="selectPlayersCount" class="w-full px-3 py-2 rounded-xl border-2 border-neutral-900 bg-white font-semibold text-sm">
+              <option value="1">1 + Robot</option>
+              <option value="2">2 joueurs</option>
+              <option value="3">3 joueurs</option>
+              <option value="4" selected>4 joueurs</option>
+              <option value="5">5 joueurs</option>
+              <option value="6">6 joueurs</option>
+              <option value="7">7 joueurs</option>
+              <option value="8">8 joueurs</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-black uppercase mb-1">Nombre de cartes</label>
+            <select id="selectCardCount" class="w-full px-3 py-2 rounded-xl border-2 border-neutral-900 bg-white font-semibold text-sm">
+              <option value="12">12 cartes</option>
+              <option value="16" selected>16 cartes</option>
+              <option value="20">20 cartes</option>
+              <option value="24">24 cartes</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-black uppercase mb-1">Écrans</label>
+          <select id="selectScreenMode" class="w-full px-3 py-2 rounded-xl border-2 border-neutral-900 bg-white font-semibold text-sm">
+            <option value="single">1 seul écran partagé</option>
+            <option value="multi">Plusieurs écrans (lien / QR / salon)</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button id="btnStartGame" class="flex-1 comic-btn bg-neutral-950 hover:bg-neutral-800 text-yellow-300 py-2.5 text-sm">Lancer la partie</button>
+        <button id="btnOpenLobbyFromSetup" class="comic-btn bg-yellow-300 text-neutral-950 px-4 py-2.5 text-sm">Salon & QR</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mysteryModal" class="fixed inset-0 z-50 hidden bg-neutral-950/75 flex items-center justify-center p-3">
+    <div class="comic-panel max-w-2xl w-full p-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-xl font-black">🕵️ Carte Mystère (secret)</h2>
+        <button id="btnCloseMystery" class="comic-btn bg-white px-2.5 py-1 text-xs">Fermer</button>
+      </div>
+      <div id="mysteryContent"></div>
+    </div>
+  </div>
+
+  <div id="lobbyModal" class="fixed inset-0 z-50 hidden bg-neutral-950/75 flex items-center justify-center p-3">
+    <div class="comic-panel max-w-xl w-full p-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-xl font-black">🔗 Salon multi-écrans & QR Code</h2>
+        <button id="btnCloseLobby" class="comic-btn bg-white px-2.5 py-1 text-xs">Fermer</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center mb-4">
+        <div class="flex flex-col items-center justify-center bg-white border-2 border-neutral-900 rounded-2xl p-3">
+          <div id="qrContainer"></div>
+          <span id="qrRoomCode" class="mt-2 text-xs font-black tracking-widest">PREJ-0000</span>
+          <span id="qrHint" class="mt-1 text-[10px] text-neutral-500 text-center"></span>
+        </div>
+        <div class="space-y-2.5">
+          <div>
+            <label class="block text-xs font-black uppercase mb-1">Lien d’invitation</label>
+            <div class="flex gap-1.5">
+              <input id="inviteLinkInput" type="text" readonly class="w-full px-2.5 py-1.5 rounded-xl border-2 border-neutral-900 bg-neutral-50 text-xs font-mono" />
+              <button id="btnCopyLink" class="comic-btn bg-amber-300 px-3 py-1.5 text-xs">Copier</button>
+            </div>
+            <div class="mt-1.5 flex items-center justify-between gap-2 text-[11px]">
+              <label class="inline-flex items-center gap-1.5 font-semibold text-neutral-700 cursor-pointer">
+                <input id="qrShortOnly" type="checkbox" class="rounded border-neutral-900" checked />
+                QR court
+              </label>
+              <span id="qrDecodedPreview" class="font-mono text-neutral-500 truncate max-w-[180px]"></span>
+            </div>
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button id="btnToggleReady" class="flex-1 comic-btn bg-emerald-400 text-neutral-950 py-1.5 text-xs">Je suis prêt</button>
+            <button id="btnShareInvite" class="comic-btn bg-white px-3 py-1.5 text-xs">Partager</button>
+          </div>
+          <div class="pt-1">
+            <label class="block text-xs font-black uppercase mb-1">Rejoindre un salon</label>
+            <div class="flex gap-1.5">
+              <input id="joinCodeInput" type="text" placeholder="PREJ-XXXX ou lien" class="w-full px-2.5 py-1.5 rounded-xl border-2 border-neutral-900 bg-white text-xs font-mono" />
+              <button id="btnJoinRoom" type="button" class="comic-btn bg-sky-200 hover:bg-sky-300 px-3 py-1.5 text-xs">Rejoindre</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bg-neutral-50 border-2 border-neutral-900 rounded-xl p-3 mb-3">
+        <div class="text-xs font-black uppercase mb-1.5">Joueurs dans le salon</div>
+        <ul id="lobbyMembersList" class="space-y-1 text-xs font-semibold"></ul>
+      </div>
+      <div class="bg-amber-50/70 border-2 border-neutral-900 rounded-xl p-3 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-black uppercase">Relais en ligne (Firestore)</span>
+          <span id="cloudStatusBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-neutral-200 border border-neutral-900">Local</span>
+        </div>
+        <textarea id="cloudConfigInput" rows="2" placeholder='{"apiKey":"...","projectId":"...","appId":"..."}' class="w-full px-2.5 py-1.5 rounded-lg border-2 border-neutral-900 bg-white text-[11px] font-mono"></textarea>
+        <div class="flex flex-wrap gap-2">
+          <button id="btnConnectCloud" type="button" class="comic-btn bg-indigo-200 hover:bg-indigo-300 text-neutral-950 px-3 py-1 text-xs">Connecter le salon en ligne</button>
+          <button id="btnDisconnectCloud" type="button" class="comic-btn bg-white text-neutral-950 px-3 py-1 text-xs">Mode local seul</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="rulesModal" class="fixed inset-0 z-50 hidden bg-neutral-950/75 flex items-center justify-center p-3">
+    <div class="comic-panel max-w-md w-full p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-xl font-black">Règles express</h2>
+        <button id="btnCloseRules" class="comic-btn bg-white px-2.5 py-1 text-xs">OK</button>
+      </div>
+      <ul class="space-y-2 text-sm text-neutral-800 list-disc pl-5">
+        <li><strong>Mystère</strong> choisit une carte secrète dans 🕵️ Mystère.</li>
+        <li>Clique sur <strong>OUI</strong> ou <strong>NON</strong> après chaque question.</li>
+        <li>Sur la grille : <strong>Retourner</strong>, <strong>Sursis</strong> ou <strong>Accuser</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      ["Style", "A-t-il l’air de ne jamais regarder la météo avant de s’habiller ?"],
+      ["Ambiance", "Est-ce la personne qui commande la même chose au restaurant depuis 2016 ?"],
+      ["Travail", "A-t-il l’air de répondre « comme convenu » avec un sourire crispé ?"],
+      ["Social", "Est-ce quelqu’un qui arrive 12 minutes en avance à un apéro ?"],
+      ["Culture", "A-t-il déjà débattu 40 minutes sur un classement de pizzas ?"],
+      ["Style", "Porte-t-il des chaussettes assorties à son humeur du jour ?"],
+      ["Quotidien", "A-t-il l’air de savoir exactement où se trouve le chargeur perdu ?"],
+      ["Social", "Est-ce le premier à proposer un tableur pour organiser un week-end ?"]
+    ];
+    const ALL_CARD_IDS = Array.from({ length: 30 }, (_, i) => `P${String(i + 1).padStart(2, "0")}`);
+    const PALETTES = [["#fef9c3","#111111"],["#fef08a","#111111"],["#fffef5","#111111"],["#fde047","#111111"]];
+    const $ = (id) => document.getElementById(id);
+
+    const state = {
+      roomCode: "PREJ-" + Math.random().toString(36).slice(2, 6).toUpperCase(),
+      screenMode: "single",
+      pseudo: "Joueur 1",
+      playersCount: 4,
+      cardCount: 16,
+      players: [],
+      turnIndex: 0,
+      mysteryIndex: 0,
+      mysteryCardId: "P01",
+      mysteryRevealed: false,
+      round: 1,
+      interactMode: "flip",
+      cards: [],
+      questionIndex: 0,
+      history: [],
+      ready: false,
+      customSprites: {},
+      channel: null,
+      clientId: "c_" + Math.random().toString(36).slice(2, 10),
+      cloud: { enabled: false, appId: "prejuge-web", db: null, unsubscribe: null, docRef: null, sdk: null }
+    };
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.remove("opacity-0");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("opacity-0"), 2200);
+    }
+    function addLog(text) {
+      state.history.unshift({ text, time: new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) });
+      state.history = state.history.slice(0, 30);
+      renderHistory();
+    }
+    function renderHistory() {
+      const ul = $("historyList");
+      ul.innerHTML = state.history.length
+        ? state.history.map(h => `<li class="flex justify-between gap-2 bg-neutral-50 border border-neutral-200 rounded-lg px-2 py-1"><span>${h.text}</span><span class="text-[10px] text-neutral-400">${h.time}</span></li>`).join("")
+        : `<li class="text-neutral-400 italic">Aucune action pour l’instant.</li>`;
+    }
+    function buildPlayers(count, pseudo) {
+      const list = Array.from({ length: count }, (_, i) => ({
+        id: "p" + i,
+        name: i === 0 ? (pseudo || "Joueur 1") : `Joueur ${i + 1}`,
+        isRobot: false,
+        score: 0,
+        ready: i === 0
+      }));
+      if (count === 1) list.push({ id: "robot", name: "Robot", isRobot: true, score: 0, ready: true });
+      return list;
+    }
+    function pickDeck(cardCount) {
+      return [...ALL_CARD_IDS].sort(() => Math.random() - 0.5).slice(0, cardCount).map(id => ({ id, flipped: false, sursis: false }));
+    }
+    function getCardVisualHTML(cardId, compact = false) {
+      if (state.customSprites[cardId]) return `<img src="${state.customSprites[cardId]}" alt="${cardId}" class="w-full h-full object-contain bg-[#fffdf8]" />`;
+      const num = parseInt(cardId.slice(1), 10) || 1;
+      const [bg, fg] = PALETTES[num % PALETTES.length];
+      return `<div class="w-full h-full flex flex-col items-center justify-between p-1.5" style="background:${bg};color:${fg}"><span class="text-[9px] font-black opacity-75">PRÉJUGÉ</span><span class="${compact ? "text-base" : "text-xl sm:text-2xl"} font-black">${cardId}</span><span class="text-[9px] font-bold opacity-70">PROFIL</span></div>`;
+    }
+    function renderGrid() {
+      const grid = $("cardsGrid");
+      const n = state.cards.length;
+      if (n <= 12) grid.className = "grid grid-cols-4 gap-1.5 sm:gap-2";
+      else if (n <= 16) grid.className = "grid grid-cols-4 sm:grid-cols-4 gap-1.5 sm:gap-2";
+      else if (n <= 20) grid.className = "grid grid-cols-4 sm:grid-cols-5 gap-1.5";
+      else grid.className = "grid grid-cols-4 sm:grid-cols-6 gap-1.5";
+
+      const heightClass = n <= 16 ? "h-[16vh] min-h-[78px] max-h-[118px]" : "h-[14vh] min-h-[68px] max-h-[96px]";
+      grid.innerHTML = state.cards.map(c => `
+        <div class="card-scene ${heightClass}">
+          <button type="button" data-card-id="${c.id}" class="card-card relative w-full h-full text-left ${c.flipped ? "is-flipped" : ""} ${c.sursis ? "is-sursis" : ""}">
+            <div class="card-inner">
+              <div class="card-face card-front bg-[#fffef5]">${getCardVisualHTML(c.id, n > 16)}</div>
+              <div class="card-face card-back"><span class="text-xs font-black">${c.id}</span><span class="text-[9px] opacity-80">ÉCARTÉ</span></div>
+            </div>
+          </button>
+        </div>`).join("");
+      const rem = state.cards.filter(c => !c.flipped).length;
+      $("remainingCounter").textContent = `${rem} restante${rem > 1 ? "s" : ""}`;
+    }
+    function renderPlayers() {
+      $("playersBar").innerHTML = state.players.map((p, idx) => `
+        <button type="button" class="px-2.5 py-1 rounded-xl border-2 border-neutral-900 text-xs font-extrabold ${idx === state.turnIndex ? "bg-amber-300 shadow-[2px_2px_0_#171717]" : "bg-white"}">
+          ${p.isRobot ? "🤖" : "👤"} ${p.name} ${idx === state.mysteryIndex ? `<span class="text-[10px] bg-neutral-900 text-amber-300 px-1 rounded">M</span>` : ""}
+        </button>`).join("");
+      $("mysteryOwnerLabel").textContent = state.players[state.mysteryIndex]?.name || "Joueur 1";
+      $("roundNumberBadge").textContent = `Manche ${state.round}`;
+    }
+    function renderQuestion() {
+      const [theme, text] = QUESTIONS[state.questionIndex % QUESTIONS.length];
+      $("questionTheme").textContent = theme;
+      $("questionText").textContent = text;
+      $("questionCount").textContent = `${(state.questionIndex % QUESTIONS.length) + 1} / ${QUESTIONS.length}`;
+    }
+    function getShortInviteUrl() {
+      const url = new URL(window.location.href);
+      url.hash = "";
+      url.searchParams.set("room", state.roomCode);
+      url.searchParams.set("join", "1");
+      return url.toString();
+    }
+    function getInviteUrl() {
+      const url = new URL(getShortInviteUrl());
+      const parsed = parseFirebaseConfigInput($("cloudConfigInput")?.value);
+      if (state.cloud.enabled && parsed && parsed.apiKey && parsed.projectId) {
+        const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(parsed)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+        url.hash = "cfg=" + b64;
+      }
+      return url.toString();
+    }
+    function renderBadges() {
+      $("roomBadge").textContent = `Salon: ${state.roomCode}`;
+      $("qrRoomCode").textContent = state.roomCode;
+      $("modeBadge").textContent = state.screenMode === "multi" ? "Multi-écrans" : "1 écran";
+      $("inviteLinkInput").value = getInviteUrl();
+    }
+    function renderLobbyMembers() {
+      $("lobbyMembersList").innerHTML = state.players.map(p => `
+        <li class="flex items-center justify-between bg-white border border-neutral-200 rounded-lg px-2.5 py-1">
+          <span>${p.isRobot ? "🤖" : "👤"} ${p.name}</span>
+          <span class="text-[11px] ${p.ready ? "text-emerald-700" : "text-amber-700"}">${p.ready ? "Prêt" : "En attente"}</span>
+        </li>`).join("");
+    }
+    function renderQRCode() {
+      const el = $("qrContainer");
+      const qrUrl = $("qrShortOnly")?.checked ? getShortInviteUrl() : getInviteUrl();
+      el.innerHTML = "";
+      $("qrDecodedPreview").textContent = qrUrl;
+      if (typeof QRCode !== "undefined") {
+        try {
+          new QRCode(el, { text: qrUrl, width: 144, height: 144, colorDark: "#171717", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.L });
+          $("qrHint").textContent = "Scan direct vers le salon";
+          return;
+        } catch (_) {}
+      }
+      el.innerHTML = `<div class="text-[11px] font-mono p-3 text-center">${state.roomCode}</div>`;
+    }
+    function renderAll() { renderBadges(); renderPlayers(); renderGrid(); renderQuestion(); renderHistory(); renderLobbyMembers(); }
+
+    function parseFirebaseConfigInput(raw) {
+      let text = String(raw || "").trim();
+      if (!text) return null;
+      text = text.replace(/^(?:export\s+default\s+|(?:const|let|var)\s+[a-zA-Z0-9_$]+\s*=\s*)/i, "").replace(/;\s*$/, "").trim();
+      const m = text.match(/\{[\s\S]*\}/);
+      if (m) text = m[0];
+      try { return JSON.parse(text); } catch (_) {}
+      const norm = text.replace(/\/\/[^\n]*/g, "").replace(/([{,]\s*)([a-zA-Z0-9_$-]+)\s*:/g, '$1"$2":').replace(/'([^']*)'/g, '"$1"').replace(/,\s*([}\]])/g, "$1");
+      try { return JSON.parse(norm); } catch (_) { return null; }
+    }
+
+    function snapshotForSync() {
+      return { round: state.round, turnIndex: state.turnIndex, mysteryIndex: state.mysteryIndex, questionIndex: state.questionIndex, cards: state.cards, history: state.history };
+    }
+    function broadcast(msg) {
+      const payload = { ...msg, roomCode: state.roomCode, senderId: state.clientId };
+      try { state.channel?.postMessage(payload); } catch (_) {}
+      if (state.cloud.enabled && state.cloud.docRef && state.cloud.sdk) {
+        state.cloud.sdk.setDoc(state.cloud.docRef, {
+          updatedAt: Date.now(),
+          senderId: state.clientId,
+          members: state.players,
+          ...(msg.type === "sync_state" ? { gameState: msg.payload } : {})
+        }, { merge: true }).catch(() => {});
+      }
+    }
+    function applyRemoteSnapshot(data) {
+      if (!data || data.senderId === state.clientId) return;
+      if (Array.isArray(data.members) && data.members.length) state.players = data.members;
+      if (data.gameState) Object.assign(state, data.gameState);
+      renderAll();
+    }
+    async function connectCloudRelay(rawConfig) {
+      const config = parseFirebaseConfigInput(rawConfig);
+      if (!config?.apiKey || !config?.projectId) return showToast("Config Firestore invalide.");
+      try {
+        const [{ initializeApp, getApps }, firestoreMod, authMod] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js"),
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js")
+        ]);
+        const app = getApps().length ? getApps()[0] : initializeApp(config);
+        try { await authMod.signInAnonymously(authMod.getAuth(app)); } catch (_) {}
+        const db = firestoreMod.getFirestore(app);
+        const appId = config.appId || "prejuge-web";
+        const docRef = firestoreMod.doc(db, "artifacts", appId, "public", "data", "rooms", state.roomCode);
+        state.cloud.unsubscribe?.();
+        state.cloud = { enabled: true, appId, db, docRef, sdk: firestoreMod, unsubscribe: firestoreMod.onSnapshot(docRef, s => s.exists() && applyRemoteSnapshot(s.data())) };
+        $("cloudStatusBadge").textContent = "En ligne";
+        renderBadges();
+        renderQRCode();
+        broadcast({ type: "sync_state", payload: snapshotForSync() });
+        showToast("Salon relié en ligne !");
+      } catch (_) { showToast("Échec de connexion Firestore."); }
+    }
+    function bindChannel() {
+      state.channel?.close();
+      if ("BroadcastChannel" in window) {
+        state.channel = new BroadcastChannel("prejuge_room_" + state.roomCode);
+        state.channel.onmessage = (ev) => {
+          const d = ev.data || {};
+          if (d.senderId === state.clientId) return;
+          if (d.type === "hello" && d.name && !state.players.some(p => p.name === d.name)) {
+            state.players.push({ id: "peer_" + Date.now(), name: d.name, isRobot: false, score: 0, ready: false });
+            renderLobbyMembers(); renderPlayers();
+          } else if (d.type === "sync_state" && d.payload) {
+            Object.assign(state, d.payload); renderAll();
+          }
+        };
+      }
+    }
+
+    function initEvents() {
+      document.querySelectorAll(".interact-btn").forEach(b => b.addEventListener("click", () => { state.interactMode = b.dataset.interact; showToast("Mode : " + b.textContent.trim()); }));
+      $("cardsGrid").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-card-id]");
+        if (!btn) return;
+        const c = state.cards.find(x => x.id === btn.dataset.cardId);
+        if (!c) return;
+        if (state.interactMode === "flip") c.flipped = !c.flipped;
+        else if (state.interactMode === "sursis") c.sursis = !c.sursis;
+        else if (state.interactMode === "accuse") {
+          if (c.id === state.mysteryCardId) { showToast(`Bravo ! ${c.id} était le Mystère !`); state.round += 1; state.cards = pickDeck(state.cardCount); }
+          else { c.flipped = true; showToast("Raté !"); }
+        }
+        renderGrid();
+        broadcast({ type: "sync_state", payload: snapshotForSync() });
+      });
+      $("btnResetFlips").addEventListener("click", () => { state.cards.forEach(c => { c.flipped = false; c.sursis = false; }); renderGrid(); });
+      const ans = (v) => { addLog(`${state.players[state.turnIndex]?.name || "Joueur"} → ${v ? "OUI" : "NON"}`); state.questionIndex = (state.questionIndex + 1) % QUESTIONS.length; state.turnIndex = (state.turnIndex + 1) % state.players.length; renderQuestion(); renderPlayers(); broadcast({ type: "sync_state", payload: snapshotForSync() }); };
+      $("btnAnswerYes").addEventListener("click", () => ans(true));
+      $("btnAnswerNo").addEventListener("click", () => ans(false));
+      $("btnNextQuestion").addEventListener("click", () => { state.questionIndex = (state.questionIndex + 1) % QUESTIONS.length; renderQuestion(); });
+      $("btnPassMystery").addEventListener("click", () => { state.round += 1; state.mysteryIndex = (state.mysteryIndex + 1) % state.players.length; state.cards = pickDeck(state.cardCount); renderAll(); });
+      $("btnOpenSetup").addEventListener("click", () => $("setupModal").classList.remove("hidden"));
+      $("btnCloseSetup").addEventListener("click", () => $("setupModal").classList.add("hidden"));
+      $("btnOpenRules").addEventListener("click", () => $("rulesModal").classList.remove("hidden"));
+      $("btnCloseRules").addEventListener("click", () => $("rulesModal").classList.add("hidden"));
+      $("btnOpenMystery").addEventListener("click", () => {
+        $("mysteryContent").innerHTML = `<div class="grid grid-cols-4 sm:grid-cols-6 gap-2">${state.cards.map(c => `<button type="button" data-pick="${c.id}" class="h-24 rounded-xl border-2 ${c.id === state.mysteryCardId ? "border-rose-600" : "border-neutral-900"} overflow-hidden">${getCardVisualHTML(c.id, true)}</button>`).join("")}</div>`;
+        $("mysteryModal").classList.remove("hidden");
+        $("mysteryContent").querySelectorAll("[data-pick]").forEach(btn => btn.addEventListener("click", () => { state.mysteryCardId = btn.dataset.pick; showToast("Mystère choisi : " + state.mysteryCardId); $("mysteryModal").classList.add("hidden"); }));
+      });
+      $("btnCloseMystery").addEventListener("click", () => $("mysteryModal").classList.add("hidden"));
+      const openLobby = () => { renderBadges(); renderQRCode(); renderLobbyMembers(); $("lobbyModal").classList.remove("hidden"); };
+      $("btnOpenLobby").addEventListener("click", openLobby);
+      $("btnOpenLobbyFromSetup").addEventListener("click", () => { $("setupModal").classList.add("hidden"); openLobby(); });
+      $("btnCloseLobby").addEventListener("click", () => $("lobbyModal").classList.add("hidden"));
+      $("btnStartGame").addEventListener("click", () => {
+        state.pseudo = ($("inputPseudo").value || "Joueur 1").trim();
+        state.playersCount = parseInt($("selectPlayersCount").value, 10) || 4;
+        state.cardCount = parseInt($("selectCardCount").value, 10) || 16;
+        state.screenMode = $("selectScreenMode").value;
+        state.players = buildPlayers(state.playersCount, state.pseudo);
+        state.cards = pickDeck(state.cardCount);
+        $("setupModal").classList.add("hidden");
+        renderAll();
+      });
+      $("btnCopyLink").addEventListener("click", () => { navigator.clipboard?.writeText($("inviteLinkInput").value); showToast("Lien copié !"); });
+      $("btnShareInvite").addEventListener("click", () => navigator.share?.({ title: "PRÉJUGÉ", url: getInviteUrl() }).catch(() => {}));
+      $("btnJoinRoom").addEventListener("click", () => {
+        const m = ($("joinCodeInput").value || "").trim().match(/PREJ-[A-Z0-9]+/i);
+        if (!m) return;
+        state.roomCode = m[0].toUpperCase();
+        bindChannel(); broadcast({ type: "hello", name: state.pseudo }); renderBadges(); renderQRCode();
+      });
+      $("btnToggleReady").addEventListener("click", () => { state.ready = !state.ready; if (state.players[0]) state.players[0].ready = state.ready; renderLobbyMembers(); broadcast({ type: "hello", name: state.pseudo }); });
+      $("qrShortOnly").addEventListener("change", renderQRCode);
+      $("btnConnectCloud").addEventListener("click", () => connectCloudRelay($("cloudConfigInput").value));
+      $("btnDisconnectCloud").addEventListener("click", () => { state.cloud.unsubscribe?.(); state.cloud.enabled = false; $("cloudStatusBadge").textContent = "Local"; });
+    }
+
+    (function boot() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("room")) state.roomCode = params.get("room").toUpperCase();
+      state.players = buildPlayers(state.playersCount, state.pseudo);
+      state.cards = pickDeck(state.cardCount);
+      state.mysteryCardId = state.cards[0]?.id || "P01";
+      bindChannel();
+      initEvents();
+      renderAll();
+      if (params.get("join") === "1") {
+        $("setupModal").classList.add("hidden");
+        broadcast({ type: "hello", name: state.pseudo });
+        $("lobbyModal").classList.remove("hidden");
+        renderQRCode();
+      }
+    })();
+  </script>
+</body>
+</html>
