@@ -239,16 +239,63 @@
 
   <script>
     const QUESTIONS = [
-      ["Style", "A-t-il l’air de ne jamais regarder la météo avant de s’habiller ?", "ceux qui regardent la météo avant de s’habiller", "ceux qui ne regardent jamais la météo avant de s’habiller"],
-      ["Ambiance", "Est-ce la personne qui commande la même chose au restaurant depuis 2016 ?", "ceux qui ne commandent pas la même chose au restaurant", "ceux qui commandent toujours la même chose au restaurant"],
-      ["Travail", "A-t-il l’air de répondre « comme convenu » avec un sourire crispé ?", "ceux qui ne répondent pas « comme convenu » avec un sourire crispé", "ceux qui répondent « comme convenu » avec un sourire crispé"],
-      ["Social", "Est-ce quelqu’un qui arrive 12 minutes en avance à un apéro ?", "ceux qui n’arrivent pas en avance à un apéro", "ceux qui arrivent 12 minutes en avance à un apéro"],
-      ["Culture", "A-t-il déjà débattu 40 minutes sur un classement de pizzas ?", "ceux qui n’ont jamais débattu sur un classement de pizzas", "ceux qui ont déjà débattu sur un classement de pizzas"],
-      ["Style", "Porte-t-il des chaussettes assorties à son humeur du jour ?", "ceux qui ne portent pas de chaussettes assorties à leur humeur", "ceux qui portent des chaussettes assorties à leur humeur"],
-      ["Quotidien", "A-t-il l’air de savoir exactement où se trouve le chargeur perdu ?", "ceux qui ne savent pas où se trouve le chargeur perdu", "ceux qui savent exactement où se trouve le chargeur perdu"],
-      ["Social", "Est-ce le premier à proposer un tableur pour organiser un week-end ?", "ceux qui ne proposent pas de tableur pour un week-end", "ceux qui proposent un tableur pour un week-end"]
+      ["Look", "A-t-il l’air d’avoir plus d’encre sur la peau que d’économies sur son compte en banque ?", "ceux qui ont un look sobre et un Livret A plein", "ceux qui ont claqué leur loyer chez le tatoueur"],
+      ["Vélo", "Est-ce le genre à rouler à deux de front sur une nationale et à t’insulter si tu klaxonnes ?", "ceux qui ne sont pas un danger en lycra fluo", "ceux qui se prennent pour le Tour de France sur la départementale"],
+      ["Cuisine", "A-t-il l’air de dire « c’est fait maison » alors qu’il a juste réchauffé un truc de chez Picard ?", "ceux qui cuisinent vraiment de zéro", "ceux qui jouent les chefs étoilés avec des surgelés"],
+      ["Fête", "Est-ce la personne qui finit à 4h du matin à chanter faux avec le micro dans la main et zéro dignité ?", "ceux qui gardent leur dignité en soirée", "ceux qui détruisent les tympans de toute la salle à 4h"],
+      ["Daronne", "A-t-il l’air de croire qu’une tisane et une écharpe règlent une dépression nerveuse ?", "ceux qui consultent un vrai médecin", "ceux qui soignent les traumas à la camomille"],
+      ["Ego", "Est-ce le genre à te juger en silence du haut de sa robe noire ou de son costard avant même que tu ouvres la bouche ?", "ceux qui ne jugent pas au premier regard", "ceux qui te condamnent déjà à mort dans leur tête"],
+      ["Sport", "A-t-il l’air de hurler plus fort sur le bord du terrain que tous les joueurs réunis ?", "ceux qui restent calmes pendant un match", "ceux qui se prennent pour Deschamps en district"],
+      ["Matin", "Est-ce quelqu’un qui a déjà engueulé un pigeon ou un voisin à 7h du matin en peignoir ?", "ceux qui sont fréquentables avant le café", "ceux qui déclarent la guerre au quartier en robe de chambre"],
+      ["Casino", "A-t-il l’air de dire « je me refais à la prochaine main » alors qu’il vient de perdre sa voiture ?", "ceux qui savent s’arrêter de jouer", "ceux qui négocient un crédit avec le croupier"],
+      ["Art", "Est-ce la personne qui jette trois taches de peinture sur une toile et t’explique que c’est « sa douleur » ?", "ceux qui font des trucs concrets", "ceux qui vendent de l’angoisse sur toile à 800 €"],
+      ["Route", "A-t-il l’air de ne jamais mettre son clignotant et de croire que la route appartient à son père ?", "ceux qui respectent le code de la route", "ceux qui conduisent comme si le volant était une arme"],
+      ["Couple", "Est-ce le genre à être fusionnel en public et à se faire la gueule pour un yaourt périmé en privé ?", "ceux qui gèrent leur couple normalement", "ceux qui se disputent à mort pour la dernière compote"],
+      ["Bouffe", "A-t-il l’air de te vendre un pain au chocolat 2,50 € en t’expliquant que c’est « artisanal » ?", "ceux qui ne t’arnaquent pas à la boulangerie", "ceux qui mettent la farine au prix de la cocaïne"],
+      ["Boulot", "Est-ce quelqu’un qui a déjà mis un gros mot de passe sur son PC juste pour cacher qu’il joue au solitaire ?", "ceux qui bossent vraiment au bureau", "ceux qui font semblant d’être sur Excel toute la journée"],
+      ["Soirée", "A-t-il l’air de boire un verre « juste pour goûter » et de finir la bouteille tout seul en parlant de terroir ?", "ceux qui boivent un verre normalement", "ceux qui transforment l’apéro en dégustation de bourges"],
+      ["Flic", "Est-ce la personne qui a l’air de te mettre une amende même quand tu es parfaitement garé ?", "ceux qui sont tolérants sur la route", "ceux qui rêvent de sortir le carnet à souches"],
+      ["Sérieux", "A-t-il l’air d’avoir déjà dit « je ne veux pas de drama » tout en étant la source du drama ?", "ceux qui restent en dehors des embrouilles", "ceux qui mettent le feu puis regardent brûler"],
+      ["Photo", "Est-ce le genre à prendre 45 photos de son assiette avant de te laisser manger ton burger froid ?", "ceux qui mangent pendant que c’est chaud", "ceux qui transforment chaque repas en shooting photo"],
+      ["Chasse", "A-t-il l’air de partir dans les bois avec un panier et des jumelles pour espionner plus les gens que les oiseaux ?", "ceux qui aiment vraiment la nature", "ceux qui font du renseignement militaire en forêt"],
+      ["Pote", "Est-ce quelqu’un qui te dit « t’inquiète je suis là » mais qui te lâche dès qu’il pleut ?", "ceux sur qui tu peux vraiment compter", "ceux qui disparaissent à la moindre goutte"],
+      ["Danse", "A-t-il l’air de prendre toute la piste de danse en mode étoile de l’opéra alors que tout le monde est en jean ?", "ceux qui dansent discrètement", "ceux qui volent la vedette à la mariée"],
+      ["Animaux", "Est-ce la personne qui laisse ses chiens pisser sur ton paillasson en disant « il est gentil » ?", "ceux qui maîtrisent leurs animaux", "ceux qui se font traîner par trois chiens en laisse"],
+      ["Style", "A-t-il l’air d’avoir des cheveux d’une couleur que même la nature a refusé de valider ?", "ceux qui ont une couleur de cheveux classique", "ceux qui entretiennent une coloration tous les mardis"],
+      ["Squelette", "Est-ce le genre à porter un costume impeccable mais à avoir le pire historique de recherche du groupe ?", "ceux qui ont la conscience tranquille", "ceux qui suppriment leur historique trois fois par jour"],
+      ["Mère", "A-t-il l’air d’être au bout du rouleau avec un café froid, un doudou et un sac de courses qui va craquer ?", "ceux qui ont l’air reposés et organisés", "ceux qui survivent à la journée uniquement à la caféine"],
+      ["Bricolo", "Est-ce quelqu’un qui commence un chantier dans le salon en disant « y’en a pour 2 heures » et finit en 2029 ?", "ceux qui finissent vraiment ce qu’ils commencent", "ceux qui vivent au milieu des gravats depuis 3 ans"],
+      ["Clown", "A-t-il l’air d’être sympa en surface mais d’avoir clairement un truc louche dans sa camionnette ?", "ceux qui inspirent une confiance totale", "ceux qui font fliper les gamins aux anniversaires"],
+      ["Livre", "Est-ce la personne qui achète 12 gros bouquins pour les poser sur sa table basse et ne jamais ouvrir la page 2 ?", "ceux qui lisent vraiment ce qu’ils achètent", "ceux qui achètent des livres uniquement pour la déco"],
+      ["Vieux", "A-t-il l’air de croire que la baguette sous le bras et le béret lui donnent le droit de critiquer toute la planète ?", "ceux qui laissent les autres vivre", "ceux qui râlent sur la France entière avant 10h"],
+      ["Tech", "Est-ce le genre à bloquer sur un téléphone comme si c’était une bombe à désamorcer ?", "ceux qui maîtrisent leur smartphone", "ceux qui appuient sur l’écran avec un seul doigt en fronçant les sourcils"],
+      ["Disco", "A-t-il l’air d’être resté bloqué en 1978 et de refuser catégoriquement d’accepter la mort de la boule à facettes ?", "ceux qui vivent dans le siècle actuel", "ceux qui sortent encore les pattes d’éph en soirée"],
+      ["Miel", "Est-ce quelqu’un qui a l’air tellement gentil qu’on se demande où il cache les cadavres ?", "ceux qui ont un petit côté ronchon honnête", "ceux qui sourient un peu trop fort pour être honnêtes"],
+      ["Sportif", "A-t-il l’air de te parler de son entraînement et de ses protéines dès les 30 premières secondes de conversation ?", "ceux qui gardent leur routine sport pour eux", "ceux qui parlent de leurs macros même à un enterrement"],
+      ["Musique", "Est-ce la personne qui te force à écouter son solo de guitare ou de saxo alors que personne n’a rien demandé ?", "ceux qui rangent leur instrument quand on mange", "ceux qui prennent le salon en otage avec un concert"],
+      ["Faux", "A-t-il l’air de mettre une casquette de chef de chantier alors qu’il a jamais tenu un marteau de sa vie ?", "ceux qui bossent vraiment de leurs mains", "ceux qui sont juste là pour surveiller les travaux"],
+      ["Bourse", "Est-ce le genre à t’expliquer que si t’es fauché, c’est juste parce que tu manques de « mindset » ?", "ceux qui ne te vendent pas une formation bidon", "ceux qui parlent de cryptos à l’apéro"],
+      ["Bouffe2", "A-t-il l’air de te juger si tu mets du ketchup dans tes pâtes ou du sucre dans ton café ?", "ceux qui mangent sans faire la police", "ceux qui appellent le GIGN si tu casses les spaghettis"],
+      ["Rue", "Est-ce quelqu’un qui a déjà fait semblant de jouer à un jeu ou de regarder son téléphone pour éviter de dire bonjour ?", "ceux qui assument les contacts humains", "ceux qui fuient les conversations comme la peste"],
+      ["Plante", "A-t-il l’air de parler à ses plantes vertes plus qu’à ses vrais amis ?", "ceux qui préfèrent les humains aux bonsaïs", "ceux qui nomment leurs cactus et leur racontent leur vie"],
+      ["Cash", "Est-ce la personne qui balance des dossiers gênants en riant fort juste pour « détendre l’atmosphère » ?", "ceux qui savent garder une info sensible", "ceux qui détruisent des amitiés à chaque repas de famille"],
+      ["Gêne", "A-t-il l’air d’avoir déjà dit « merci vous aussi » à un serveur qui lui souhaitait bon appétit ?", "ceux qui gèrent les interactions sociales sans bug", "ceux qui revivent leurs moments gênants à 3h du mat"],
+      ["Pari", "Est-ce le genre à ne jamais rembourser les 10 € qu’il a perdus sur un pari débile ?", "ceux qui paient leurs dettes de jeu", "ceux qui ont la mémoire sélective quand ils perdent"],
+      ["Flemme", "A-t-il l’air de porter un jogging propre mais qui sent quand même le canapé et la défaite ?", "ceux qui s’habillent vraiment pour sortir", "ceux qui vivent en survêtement 6 jours sur 7"],
+      ["Snob", "Est-ce quelqu’un qui renifle son verre ou son assiette avec un air dégoûté avant même d’y toucher ?", "ceux qui mangent sans faire de manières", "ceux qui jouent les critiques gastronomiques au MacDo"],
+      ["Voisin2", "A-t-il l’air de guetter derrière le rideau quelle voiture est garée devant chez toi ?", "ceux qui ne surveillent pas le parking", "ceux qui tiennent le registre de toutes les plaques du quartier"],
+      ["Sarcasme", "Est-ce la personne qui applaudit lentement quand tu racontes une connerie évidente ?", "ceux qui sont bienveillants en public", "ceux qui te terminent d’un regard glacial"],
+      ["Vacances", "A-t-il l’air de partir à l’autre bout du monde juste pour mettre des photos de ses pieds sur Instagram ?", "ceux qui voyagent vraiment pour eux", "ceux qui font un reportage photo toutes les deux heures"],
+      ["Soif", "Est-ce quelqu’un qui ne lâche jamais sa gourde ou son gobelet comme si le désert allait arriver dans 5 minutes ?", "ceux qui boivent un verre d’eau normalement", "ceux qui trimballent 2 litres de café partout"],
+      ["Triche", "A-t-il l’air de voler dans la banque au Monopoly quand tout le monde regarde ailleurs ?", "ceux qui jouent vraiment dans les règles", "ceux qui trichent même contre un enfant de 8 ans"],
+      ["Verdict", "Est-ce clairement la personne qu’il ne faut surtout pas inviter si tu veux que la soirée se termine bien ?", "ceux qui mettent une bonne ambiance", "ceux qui garantissent une embrouille avant le dessert"]
     ];
-    const ALL_CARD_IDS = Array.from({ length: 30 }, (_, i) => `P${String(i + 1).padStart(2, "0")}`);
+    const ALL_CARD_IDS = Array.from({ length: 100 }, (_, i) => `P${String(i + 1).padStart(2, "0")}`);
+    const DEFAULT_SHEETS = [
+      "15.png", "14.png", "13.png",
+      "12.jpeg", "11.jpeg", "10.jpeg",
+      "9.jpeg", "8.jpeg", "7.jpeg", "6.jpeg"
+    ];
     const PALETTES = [["#fef9c3","#111111"],["#fef08a","#111111"],["#fffef5","#111111"],["#fde047","#111111"]];
     const DEFAULT_FIREBASE_CONFIG = {
       apiKey: "AIzaSyBisL9nNOZcSd4FNLbNCAlTe8KTJU-gJv0",
@@ -527,6 +574,39 @@
       return sprites;
     }
 
+    function loadDefaultSheets() {
+      let loaded = 0;
+      const results = new Array(DEFAULT_SHEETS.length);
+      DEFAULT_SHEETS.forEach((src, sheetIdx) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => {
+          try {
+            results[sheetIdx] = sliceSpriteSheet(img, 5, 2);
+          } catch (_) {
+            results[sheetIdx] = [];
+          }
+          loaded++;
+          if (loaded === DEFAULT_SHEETS.length) {
+            let nextIdx = 0;
+            results.forEach((slices) => {
+              (slices || []).forEach((dataUrl) => {
+                if (nextIdx < ALL_CARD_IDS.length) {
+                  state.customSprites[ALL_CARD_IDS[nextIdx]] = dataUrl;
+                  nextIdx++;
+                }
+              });
+            });
+            if (nextIdx > 0) renderGrid();
+          }
+        };
+        img.onerror = () => {
+          loaded++;
+        };
+        img.src = `./${src}`;
+      });
+    }
+
     function handleSheetFiles(files) {
       const list = Array.from(files || []).filter(f => f.type.startsWith("image/"));
       if (!list.length) return;
@@ -682,6 +762,7 @@
       bindChannel();
       initEvents();
       renderAll();
+      loadDefaultSheets();
 
       // Auto-connexion si le lien contient #cfg=... ou sinon config par défaut intégrée
       if (window.location.hash && window.location.hash.includes("cfg=")) {
