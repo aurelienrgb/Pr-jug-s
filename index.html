@@ -98,7 +98,7 @@
       <div class="comic-panel p-3.5 bg-[#fefce8]">
         <div class="flex items-center justify-between gap-2 mb-2">
           <span id="questionTheme" class="text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-yellow-200 text-neutral-950 border border-neutral-950">Thème</span>
-          <span id="questionCount" class="text-xs font-bold text-neutral-600">1 / 80</span>
+          <span id="questionCount" class="text-xs font-bold text-neutral-600">1 / 150</span>
         </div>
         <p id="questionText" class="font-question text-lg sm:text-xl leading-snug text-neutral-950 min-h-[4.5rem] flex items-center">Prêt à lancer la première question ?</p>
         <div class="mt-3 pt-2.5 border-t border-dashed border-neutral-900/40 flex flex-wrap items-center gap-2">
@@ -239,58 +239,159 @@
 
   <script>
     const QUESTIONS = [
-      ["Look", "A-t-il l’air d’avoir plus d’encre sur la peau que d’économies sur son compte en banque ?", "ceux qui ont un look sobre et un Livret A plein", "ceux qui ont claqué leur loyer chez le tatoueur"],
-      ["Vélo", "Est-ce le genre à rouler à deux de front sur une nationale et à t’insulter si tu klaxonnes ?", "ceux qui ne sont pas un danger en lycra fluo", "ceux qui se prennent pour le Tour de France sur la départementale"],
-      ["Cuisine", "A-t-il l’air de dire « c’est fait maison » alors qu’il a juste réchauffé un truc de chez Picard ?", "ceux qui cuisinent vraiment de zéro", "ceux qui jouent les chefs étoilés avec des surgelés"],
-      ["Fête", "Est-ce la personne qui finit à 4h du matin à chanter faux avec le micro dans la main et zéro dignité ?", "ceux qui gardent leur dignité en soirée", "ceux qui détruisent les tympans de toute la salle à 4h"],
-      ["Daronne", "A-t-il l’air de croire qu’une tisane et une écharpe règlent une dépression nerveuse ?", "ceux qui consultent un vrai médecin", "ceux qui soignent les traumas à la camomille"],
-      ["Ego", "Est-ce le genre à te juger en silence du haut de sa robe noire ou de son costard avant même que tu ouvres la bouche ?", "ceux qui ne jugent pas au premier regard", "ceux qui te condamnent déjà à mort dans leur tête"],
-      ["Sport", "A-t-il l’air de hurler plus fort sur le bord du terrain que tous les joueurs réunis ?", "ceux qui restent calmes pendant un match", "ceux qui se prennent pour Deschamps en district"],
-      ["Matin", "Est-ce quelqu’un qui a déjà engueulé un pigeon ou un voisin à 7h du matin en peignoir ?", "ceux qui sont fréquentables avant le café", "ceux qui déclarent la guerre au quartier en robe de chambre"],
-      ["Casino", "A-t-il l’air de dire « je me refais à la prochaine main » alors qu’il vient de perdre sa voiture ?", "ceux qui savent s’arrêter de jouer", "ceux qui négocient un crédit avec le croupier"],
-      ["Art", "Est-ce la personne qui jette trois taches de peinture sur une toile et t’explique que c’est « sa douleur » ?", "ceux qui font des trucs concrets", "ceux qui vendent de l’angoisse sur toile à 800 €"],
-      ["Route", "A-t-il l’air de ne jamais mettre son clignotant et de croire que la route appartient à son père ?", "ceux qui respectent le code de la route", "ceux qui conduisent comme si le volant était une arme"],
-      ["Couple", "Est-ce le genre à être fusionnel en public et à se faire la gueule pour un yaourt périmé en privé ?", "ceux qui gèrent leur couple normalement", "ceux qui se disputent à mort pour la dernière compote"],
-      ["Bouffe", "A-t-il l’air de te vendre un pain au chocolat 2,50 € en t’expliquant que c’est « artisanal » ?", "ceux qui ne t’arnaquent pas à la boulangerie", "ceux qui mettent la farine au prix de la cocaïne"],
-      ["Boulot", "Est-ce quelqu’un qui a déjà mis un gros mot de passe sur son PC juste pour cacher qu’il joue au solitaire ?", "ceux qui bossent vraiment au bureau", "ceux qui font semblant d’être sur Excel toute la journée"],
-      ["Soirée", "A-t-il l’air de boire un verre « juste pour goûter » et de finir la bouteille tout seul en parlant de terroir ?", "ceux qui boivent un verre normalement", "ceux qui transforment l’apéro en dégustation de bourges"],
-      ["Flic", "Est-ce la personne qui a l’air de te mettre une amende même quand tu es parfaitement garé ?", "ceux qui sont tolérants sur la route", "ceux qui rêvent de sortir le carnet à souches"],
-      ["Sérieux", "A-t-il l’air d’avoir déjà dit « je ne veux pas de drama » tout en étant la source du drama ?", "ceux qui restent en dehors des embrouilles", "ceux qui mettent le feu puis regardent brûler"],
-      ["Photo", "Est-ce le genre à prendre 45 photos de son assiette avant de te laisser manger ton burger froid ?", "ceux qui mangent pendant que c’est chaud", "ceux qui transforment chaque repas en shooting photo"],
-      ["Chasse", "A-t-il l’air de partir dans les bois avec un panier et des jumelles pour espionner plus les gens que les oiseaux ?", "ceux qui aiment vraiment la nature", "ceux qui font du renseignement militaire en forêt"],
-      ["Pote", "Est-ce quelqu’un qui te dit « t’inquiète je suis là » mais qui te lâche dès qu’il pleut ?", "ceux sur qui tu peux vraiment compter", "ceux qui disparaissent à la moindre goutte"],
-      ["Danse", "A-t-il l’air de prendre toute la piste de danse en mode étoile de l’opéra alors que tout le monde est en jean ?", "ceux qui dansent discrètement", "ceux qui volent la vedette à la mariée"],
-      ["Animaux", "Est-ce la personne qui laisse ses chiens pisser sur ton paillasson en disant « il est gentil » ?", "ceux qui maîtrisent leurs animaux", "ceux qui se font traîner par trois chiens en laisse"],
-      ["Style", "A-t-il l’air d’avoir des cheveux d’une couleur que même la nature a refusé de valider ?", "ceux qui ont une couleur de cheveux classique", "ceux qui entretiennent une coloration tous les mardis"],
-      ["Squelette", "Est-ce le genre à porter un costume impeccable mais à avoir le pire historique de recherche du groupe ?", "ceux qui ont la conscience tranquille", "ceux qui suppriment leur historique trois fois par jour"],
-      ["Mère", "A-t-il l’air d’être au bout du rouleau avec un café froid, un doudou et un sac de courses qui va craquer ?", "ceux qui ont l’air reposés et organisés", "ceux qui survivent à la journée uniquement à la caféine"],
-      ["Bricolo", "Est-ce quelqu’un qui commence un chantier dans le salon en disant « y’en a pour 2 heures » et finit en 2029 ?", "ceux qui finissent vraiment ce qu’ils commencent", "ceux qui vivent au milieu des gravats depuis 3 ans"],
-      ["Clown", "A-t-il l’air d’être sympa en surface mais d’avoir clairement un truc louche dans sa camionnette ?", "ceux qui inspirent une confiance totale", "ceux qui font fliper les gamins aux anniversaires"],
-      ["Livre", "Est-ce la personne qui achète 12 gros bouquins pour les poser sur sa table basse et ne jamais ouvrir la page 2 ?", "ceux qui lisent vraiment ce qu’ils achètent", "ceux qui achètent des livres uniquement pour la déco"],
-      ["Vieux", "A-t-il l’air de croire que la baguette sous le bras et le béret lui donnent le droit de critiquer toute la planète ?", "ceux qui laissent les autres vivre", "ceux qui râlent sur la France entière avant 10h"],
-      ["Tech", "Est-ce le genre à bloquer sur un téléphone comme si c’était une bombe à désamorcer ?", "ceux qui maîtrisent leur smartphone", "ceux qui appuient sur l’écran avec un seul doigt en fronçant les sourcils"],
-      ["Disco", "A-t-il l’air d’être resté bloqué en 1978 et de refuser catégoriquement d’accepter la mort de la boule à facettes ?", "ceux qui vivent dans le siècle actuel", "ceux qui sortent encore les pattes d’éph en soirée"],
-      ["Miel", "Est-ce quelqu’un qui a l’air tellement gentil qu’on se demande où il cache les cadavres ?", "ceux qui ont un petit côté ronchon honnête", "ceux qui sourient un peu trop fort pour être honnêtes"],
-      ["Sportif", "A-t-il l’air de te parler de son entraînement et de ses protéines dès les 30 premières secondes de conversation ?", "ceux qui gardent leur routine sport pour eux", "ceux qui parlent de leurs macros même à un enterrement"],
-      ["Musique", "Est-ce la personne qui te force à écouter son solo de guitare ou de saxo alors que personne n’a rien demandé ?", "ceux qui rangent leur instrument quand on mange", "ceux qui prennent le salon en otage avec un concert"],
-      ["Faux", "A-t-il l’air de mettre une casquette de chef de chantier alors qu’il a jamais tenu un marteau de sa vie ?", "ceux qui bossent vraiment de leurs mains", "ceux qui sont juste là pour surveiller les travaux"],
-      ["Bourse", "Est-ce le genre à t’expliquer que si t’es fauché, c’est juste parce que tu manques de « mindset » ?", "ceux qui ne te vendent pas une formation bidon", "ceux qui parlent de cryptos à l’apéro"],
-      ["Bouffe2", "A-t-il l’air de te juger si tu mets du ketchup dans tes pâtes ou du sucre dans ton café ?", "ceux qui mangent sans faire la police", "ceux qui appellent le GIGN si tu casses les spaghettis"],
-      ["Rue", "Est-ce quelqu’un qui a déjà fait semblant de jouer à un jeu ou de regarder son téléphone pour éviter de dire bonjour ?", "ceux qui assument les contacts humains", "ceux qui fuient les conversations comme la peste"],
-      ["Plante", "A-t-il l’air de parler à ses plantes vertes plus qu’à ses vrais amis ?", "ceux qui préfèrent les humains aux bonsaïs", "ceux qui nomment leurs cactus et leur racontent leur vie"],
-      ["Cash", "Est-ce la personne qui balance des dossiers gênants en riant fort juste pour « détendre l’atmosphère » ?", "ceux qui savent garder une info sensible", "ceux qui détruisent des amitiés à chaque repas de famille"],
-      ["Gêne", "A-t-il l’air d’avoir déjà dit « merci vous aussi » à un serveur qui lui souhaitait bon appétit ?", "ceux qui gèrent les interactions sociales sans bug", "ceux qui revivent leurs moments gênants à 3h du mat"],
-      ["Pari", "Est-ce le genre à ne jamais rembourser les 10 € qu’il a perdus sur un pari débile ?", "ceux qui paient leurs dettes de jeu", "ceux qui ont la mémoire sélective quand ils perdent"],
-      ["Flemme", "A-t-il l’air de porter un jogging propre mais qui sent quand même le canapé et la défaite ?", "ceux qui s’habillent vraiment pour sortir", "ceux qui vivent en survêtement 6 jours sur 7"],
-      ["Snob", "Est-ce quelqu’un qui renifle son verre ou son assiette avec un air dégoûté avant même d’y toucher ?", "ceux qui mangent sans faire de manières", "ceux qui jouent les critiques gastronomiques au MacDo"],
-      ["Voisin2", "A-t-il l’air de guetter derrière le rideau quelle voiture est garée devant chez toi ?", "ceux qui ne surveillent pas le parking", "ceux qui tiennent le registre de toutes les plaques du quartier"],
-      ["Sarcasme", "Est-ce la personne qui applaudit lentement quand tu racontes une connerie évidente ?", "ceux qui sont bienveillants en public", "ceux qui te terminent d’un regard glacial"],
-      ["Vacances", "A-t-il l’air de partir à l’autre bout du monde juste pour mettre des photos de ses pieds sur Instagram ?", "ceux qui voyagent vraiment pour eux", "ceux qui font un reportage photo toutes les deux heures"],
-      ["Soif", "Est-ce quelqu’un qui ne lâche jamais sa gourde ou son gobelet comme si le désert allait arriver dans 5 minutes ?", "ceux qui boivent un verre d’eau normalement", "ceux qui trimballent 2 litres de café partout"],
-      ["Triche", "A-t-il l’air de voler dans la banque au Monopoly quand tout le monde regarde ailleurs ?", "ceux qui jouent vraiment dans les règles", "ceux qui trichent même contre un enfant de 8 ans"],
-      ["Verdict", "Est-ce clairement la personne qu’il ne faut surtout pas inviter si tu veux que la soirée se termine bien ?", "ceux qui mettent une bonne ambiance", "ceux qui garantissent une embrouille avant le dessert"]
+      ["Social", "A-t-il l’air de faire des vocaux de 6 minutes juste pour dire « je suis en bas » ?", "ceux qui envoient un SMS de trois mots", "ceux qui enregistrent un podcast pour rien"],
+      ["Pognon", "Est-ce le genre à calculer au centime près qui a pris un verre d’eau du robinet à l’addition ?", "ceux qui partagent l’addition sans faire de tableur Excel", "ceux qui réclament 1,30 € pour deux chips"],
+      ["Ego", "A-t-il l’air de s’écouter parler comme s’il présentait le journal de 20h ?", "ceux qui laissent les autres finir leurs phrases", "ceux qui monopolisent le micro depuis 40 minutes"],
+      ["Amour", "Est-ce la personne qui envoie encore un « tu me manques » à son ex après deux verres ?", "ceux qui ont tourné la page dignement", "ceux qui font des rechutes par SMS à 2h du mat"],
+      ["Bouffe", "A-t-il l’air de manger dans le frigo de ses potes sans jamais rien ramener ?", "ceux qui ramènent au moins un paquet de chips", "ceux qui viennent en soirée les mains dans les poches"],
+      ["Mensonges", "Est-ce le genre à dire « j’arrive dans 5 minutes » alors qu’il est encore en slip dans son lit ?", "ceux qui sont vraiment ponctuels", "ceux qui te posent un lapin avec des excuses bidon"],
+      ["Soirée", "A-t-il l’air de finir chaque fête en racontant ses problèmes de couple à un inconnu sur le trottoir ?", "ceux qui gèrent leur alcool en public", "ceux qui pleurent sur l’épaule du videur à 3h"],
+      ["Boulot", "Est-ce quelqu’un qui dit « je suis débordé » alors qu’il a juste répondu à deux mails en quatre jours ?", "ceux qui bossent vraiment", "ceux qui font du vent professionnel en open space"],
+      ["Voisinage", "A-t-il l’air de laisser un mot passif-agressif dans l’ascenseur plutôt que de parler en face ?", "ceux qui disent les choses directement", "ceux qui signent « un voisin excédé » au feutre rouge"],
+      ["Famille", "Est-ce le genre à lancer un débat politique explosif au moment de couper la bûche de Noël ?", "ceux qui savent tenir un repas de famille calme", "ceux qui ruinent le réveillon en trois phrases"],
+      ["Style", "A-t-il l’air d’avoir acheté sa tenue entière sur un coup de tête à 2h du matin et de ne pas assumer ?", "ceux qui s’habillent sans se poser de questions", "ceux qui suivent des tendances absurdes"],
+      ["Santé", "Est-ce la personne qui tape son symptôme sur Google et prépare déjà son testament ?", "ceux qui attendent que ça passe", "ceux qui s’inventent une maladie rare à chaque toux"],
+      ["Ciné", "A-t-il l’air de spoiler la fin des films juste pour voir le désespoir dans les yeux des autres ?", "ceux qui respectent le suspense", "ceux qui racontent la fin dès la première scène"],
+      ["Voiture", "Est-ce le genre à klaxonner 0,2 seconde après que le feu soit passé au vert ?", "ceux qui sont zen au volant", "ceux qui s’énervent tout seuls dans les bouchons"],
+      ["Vacances", "A-t-il l’air de se plaindre de la chaleur en été et du froid en hiver sans jamais être content ?", "ceux qui apprécient un minimum le voyage", "ceux qui râlent même en tout compris"],
+      ["Réseaux", "Est-ce quelqu’un qui poste des citations profondes sur Instagram alors qu’il est hyper mesquin en vrai ?", "ceux qui sont cohérents entre la vraie vie et les écrans", "ceux qui jouent les philosophes de comptoir en ligne"],
+      ["Sport", "A-t-il l’air d’avoir pris un abonnement à la salle en janvier et d’y avoir mis les pieds deux fois ?", "ceux qui font vraiment du sport", "ceux qui financent le tapis de course des autres"],
+      ["Ménage", "Est-ce le genre à cacher le bazar sous le lit 5 minutes avant que les invités sonnent ?", "ceux qui rangent vraiment chez eux", "ceux qui font de la propreté de façade"],
+      ["Pote", "A-t-il l’air de te demander « t’es libre samedi ? » sans jamais te dire pour quoi avant que tu dises oui ?", "ceux qui annoncent clairement le plan", "ceux qui te piègent pour un déménagement"],
+      ["Gêne", "Est-ce la personne qui rit nerveusement quand elle ne comprend rien à une blague ?", "ceux qui demandent franchement « j’ai pas compris »", "ceux qui valident n’importe quoi par politesse"],
+      ["Argent", "A-t-il l’air de dire « c’est pas cher » pour un truc complètement inutile à 90 balles ?", "ceux qui gèrent leur budget avec un cerveau", "ceux qui font des achats compulsifs la nuit"],
+      ["Apéro", "Est-ce le genre à boire deux fois plus vite que les autres et à dire « t’es trop lent » ?", "ceux qui boivent à leur rythme", "ceux qui transforment l’apéro en sprint"],
+      ["Daron", "A-t-il l’air de garder tous les câbles de ses anciens téléphones depuis 2008 « au cas où » ?", "ceux qui savent jeter les trucs inutiles", "ceux qui ont un musée de chargeurs dans un tiroir"],
+      ["Bureau", "Est-ce quelqu’un qui répond « merci bien » de façon ultra sèche quand il a envie d’insulter ?", "ceux qui règlent leurs comptes à l’oral", "ceux qui font la guerre froide par mail"],
+      ["Nuit", "A-t-il l’air de dire « je me couche tôt ce soir » à 21h et de scroller jusqu’à 3h40 ?", "ceux qui dorment vraiment quand ils le disent", "ceux qui se détruisent la rétine sous la couette"],
+      ["Faux-cul", "Est-ce le genre à faire un grand sourire par-devant et à envoyer un screenshot du groupe par-derrière ?", "ceux qui sont droits dans leurs bottes", "ceux qui alimentent trois groupes WhatsApp de ragots"],
+      ["Séduction", "A-t-il l’air de croire que son clin d’œil passe crème alors que c’est hyper malaisant ?", "ceux qui draguent normalement", "ceux qui se croient dans une comédie romantique"],
+      ["Bouffe2", "Est-ce la personne qui commande une salade puis bouffe la moitié des frites de la table ?", "ceux qui assument leurs envies de gras", "ceux qui volent dans l’assiette des voisins"],
+      ["Caractère", "A-t-il l’air de bouder pendant trois jours si tu lui dis que sa série préférée est moyenne ?", "ceux qui acceptent la critique", "ceux qui prennent tout personnellement"],
+      ["Triche", "Est-ce le genre à regarder le jeu des autres au Uno en faisant semblant de se gratter le nez ?", "ceux qui jouent honnêtement", "ceux qui tricheront même pour une cacahuète"],
+      ["Rendez-vous", "A-t-il l’air d’annuler un plan deux heures avant en disant « je suis fatigué » alors qu’il avait juste la flemme ?", "ceux qui honorent leurs rendez-vous", "ceux qui te libèrent ta soirée à la dernière minute"],
+      ["Égoïsme", "Est-ce la personne qui finit le dernier rouleau de PQ et laisse le carton vide par terre ?", "ceux qui remettent un rouleau neuf", "ceux qui laissent la catastrophe au suivant"],
+      ["Culture", "A-t-il l’air de hocher la tête quand on parle d’un film culte alors qu’il ne l’a jamais vu ?", "ceux qui assument leurs lacunes", "ceux qui bluffent pour avoir l’air intelligent"],
+      ["Café", "Est-ce le genre à ne pas être fréquentable humainement avant son deuxième expresso ?", "ceux qui sont sympas dès le réveil", "ceux qui mordent avant 9h30"],
+      ["Télé", "A-t-il l’air de regarder une télé-réalité honteuse « juste pour la sociologie » ?", "ceux qui assument leurs plaisirs coupables", "ceux qui inventent des excuses intellectuelles"],
+      ["Stress", "Est-ce quelqu’un qui arrive à l’aéroport 4 heures avant le décollage et vérifie son passeport 18 fois ?", "ceux qui voyagent détendus", "ceux qui sont déjà en sueur avant la sécurité"],
+      ["Surnom", "A-t-il l’air d’avoir encore un dossier ultra embarrassant sur son téléphone depuis le lycée ?", "ceux qui ont fait le ménage dans leurs souvenirs", "ceux qui ont de quoi faire chanter tout le groupe"],
+      ["Musique", "Est-ce le genre à chanter à tue-tête en voiture alors qu’il se trompe sur toutes les paroles ?", "ceux qui connaissent vraiment la chanson", "ceux qui inventent un yaourt anglais avec confiance"],
+      ["Cadeau", "A-t-il l’air d’offrir un truc qui lui plaît à lui en disant « j’ai pensé à toi » ?", "ceux qui cherchent vraiment un cadeau adapté", "ceux qui recyclent un truc reçu à Noël dernier"],
+      ["Débat", "Est-ce la personne qui dit « je m’en fous » mais qui répond encore à minuit pour avoir le dernier mot ?", "ceux qui savent lâcher l’affaire", "ceux qui ne supportent pas d’avoir tort"],
+      ["Hygiène", "A-t-il l’air de remettre le même jean pendant trois semaines en disant « il est pas sale » ?", "ceux qui connaissent la machine à laver", "ceux qui font des calculs douteux sur le linge"],
+      ["Chance", "Est-ce le genre à se garer pile devant l’entrée du magasin alors que tout le parking est plein ?", "ceux qui tournent 20 minutes pour une place", "ceux qui ont une chance insolente dans la vie"],
+      ["Rumeur", "A-t-il l’air de commencer toutes ses phrases par « je devrais pas te le dire mais... » ?", "ceux qui savent garder un secret", "ceux qui font le journal officiel du groupe"],
+      ["Flemme", "Est-ce quelqu’un qui commande à manger alors que le frigo est plein parce qu’il a la flemme de cuire des pâtes ?", "ceux qui se font vraiment à manger", "ceux qui font vivre les livreurs du quartier"],
+      ["Politesse", "A-t-il l’air de dire « pardon » quand c’est quelqu’un d’autre qui lui marche sur le pied ?", "ceux qui ne s’excusent pas pour rien", "ceux qui demandent pardon même aux meubles"],
+      ["Look2", "Est-ce le genre à garder ses lunettes de soleil en intérieur parce qu’il se trouve stylé ?", "ceux qui les enlèvent dès qu’ils entrent", "ceux qui jouent les stars dans le métro"],
+      ["Secret", "A-t-il l’air d’avoir une double vie ou un compte secret que personne ici ne connaît ?", "ceux qui sont un livre ouvert", "ceux qui cachent un truc très louche"],
+      ["Ambiance", "Est-ce la personne qui éteint la musique à 23h59 en disant « bon, il est tard » ?", "ceux qui prolongent la soirée jusqu’au bout", "ceux qui te mettent dehors avant minuit"],
+      ["Jugement", "A-t-il l’air de scanner ta tenue de haut en bas en deux secondes dès que tu arrives ?", "ceux qui ne font pas attention aux fringues", "ceux qui te notent mentalement sur 20"],
+      ["Final", "Est-ce clairement la personne qu’il faut appeler à l’aide pour enterrer un secret (ou un meuble Ikea) ?", "ceux qui paniquent et balancent tout", "ceux qui gèrent la crise sans poser de questions"],
+      ["Trash", "A-t-il l’air de ne pas se laver les mains après être allé pisser quand il pense que personne ne regarde ?", "ceux qui utilisent vraiment du savon", "ceux qui serrent des mains radioactives"],
+      ["Couple", "Est-ce le genre à fouiller le téléphone de son partenaire dès qu’il va sous la douche ?", "ceux qui font un minimum confiance", "ceux qui jouent les agents du FBI sous la couette"],
+      ["Crado", "A-t-il l’air de garder ses draps trois mois en disant « je sue pas la nuit » ?", "ceux qui changent leurs draps régulièrement", "ceux qui élèvent un écosystème dans leur matelas"],
+      ["Pote", "Est-ce la personne qui te prête 20 balles et te le rappelle 14 fois dans la même soirée ?", "ceux qui sont détendus sur les dettes", "ceux qui mettent des intérêts sur un kebab"],
+      ["Toxique", "A-t-il l’air de créer un drame monumental juste parce qu’il a faim ou qu’il s’ennuie ?", "ceux qui gèrent leurs émotions en adulte", "ceux qui déclenchent la 3e guerre mondiale pour un détail"],
+      ["Boulot", "Est-ce le genre à se mettre en arrêt maladie dès qu’il pleut un peu fort le lundi matin ?", "ceux qui viennent bosser même sous la pluie", "ceux qui collectionnent les migraines imaginaires"],
+      ["Alcool", "A-t-il l’air de vomir dans les plantes vertes de l’hôte et de partir sans rien dire ?", "ceux qui nettoient leurs bêtises", "ceux qui transforment le ficus en champ de bataille"],
+      ["Radin", "Est-ce quelqu’un qui vole les dosettes de sucre et le PQ au bureau « pour rentabiliser » ?", "ceux qui achètent leurs propres courses", "ceux qui pillent les locaux de la boîte"],
+      ["Draguer", "A-t-il l’air de se faire ghoster après le premier date et de dire « de toute façon elle/il était moche » ?", "ceux qui encaissent un râteau avec dignité", "ceux qui insultent dès qu’ils sont vexés"],
+      ["Honte", "Est-ce le genre à péter discrètement dans un ascenseur et à regarder quelqu’un d’autre d’un air choqué ?", "ceux qui assument leurs bruits corporels", "ceux qui pratiquent la trahison olfactive"],
+      ["Famille", "A-t-il l’air de demander de l’argent à ses parents à 35 ans en disant « c’est pour investir » ?", "ceux qui sont autonomes financièrement", "ceux qui sucent encore le compte en banque familial"],
+      ["Réseaux", "Est-ce la personne qui se crée un faux compte pour stalker son ex et ses nouvelles conquêtes ?", "ceux qui bloquent et passent à autre chose", "ceux qui ont un dossier d’espionnage en ligne"],
+      ["Sexe", "A-t-il l’air de promettre des merveilles à l’oral et de s’endormir au bout de 4 minutes ?", "ceux qui assurent vraiment ce qu’ils vendent", "ceux qui font de la publicité mensongère"],
+      ["Voiture", "Est-ce le genre à jeter son mégot ou son gobelet par la fenêtre de la voiture sans aucun remords ?", "ceux qui utilisent une poubelle", "ceux qui prennent la planète pour leur cendrier"],
+      ["Bouffe", "A-t-il l’air de lécher la cuillère de confiture et de la replonger directement dans le pot ?", "ceux qui respectent l’hygiène collective", "ceux qui partagent leur salive avec toute la famille"],
+      ["Boulot", "Est-ce quelqu’un qui balance ses collègues au patron pour gratter une augmentation de 30 € ?", "ceux qui sont solidaires de l’équipe", "ceux qui vendent leurs potes pour une promotion"],
+      ["Amour", "A-t-il l’air de tromper son partenaire en jurant « ça ne comptait pas, j’étais bourré » ?", "ceux qui savent rester fidèles", "ceux qui accusent toujours la vodka"],
+      ["Mental", "Est-ce le genre à pleurer tout seul dans sa voiture sur le parking d’un Lidl ?", "ceux qui gèrent leur vie sereinement", "ceux qui font des crises existentielles devant les promos"],
+      ["Crado", "A-t-il l’air d’avoir une serviette de bain qui n’a pas vu de lessive depuis le mois dernier ?", "ceux qui lavent leurs serviettes chaque semaine", "ceux qui se sèchent avec du carton moisi"],
+      ["Pognon", "Est-ce la personne qui fait semblant de chercher sa carte bleue dans son sac jusqu’à ce que quelqu’un d’autre paie ?", "ceux qui sortent vraiment leur portefeuille", "ceux qui maîtrisent l’art du bras trop court"],
+      ["Égo", "A-t-il l’air de se regarder dans chaque vitrine dans la rue comme si c’était un miroir magique ?", "ceux qui marchent sans se mater", "ceux qui se draguent eux-mêmes dans le reflet"],
+      ["Soirée", "Est-ce le genre à foutre sa playlist dégueulasse en pleine soirée alors que tout le monde kiffait le son ?", "ceux qui respectent le DJ", "ceux qui tuent l’ambiance avec un morceau gênant"],
+      ["Mensonges", "A-t-il l’air d’inventer une grand-mère morte pour éviter d’aller à un repas de famille ?", "ceux qui disent simplement « je ne viens pas »", "ceux qui tuent leur famille à l’oral trois fois par an"],
+      ["Hygiène", "Est-ce quelqu’un qui se brosse les dents une fois par jour en espérant que le bain de bouche sauve tout ?", "ceux qui se brossent les dents correctement", "ceux qui jouent à la roulette russe avec leurs gencives"],
+      ["Toxique", "A-t-il l’air de retourner la situation à chaque dispute jusqu’à ce que ce soit TOI qui t’excuses ?", "ceux qui reconnaissent leurs torts", "ceux qui manipulent comme des pros"],
+      ["Flemme", "Est-ce le genre à laisser sa vaisselle moisir dans l’évier jusqu’à ce qu’il n’y ait plus une seule cuillère propre ?", "ceux qui font leur vaisselle au fur et à mesure", "ceux qui attendent que la moisissure prenne vie"],
+      ["Sexe", "A-t-il l’air de demander « c’était bien ? » juste après alors que personne n’a rien senti ?", "ceux qui lisent les signaux", "ceux qui réclament une médaille pour 3 minutes"],
+      ["Voisin", "Est-ce la personne qui écoute du rap à fond à 1h du mat un mardi en se croyant seule au monde ?", "ceux qui respectent le sommeil des voisins", "ceux qui méritent une coupure de courant"],
+      ["Style", "A-t-il l’air de porter un slip troué depuis 2019 en disant « il est encore très confortable » ?", "ceux qui jettent leurs vieux sous-vêtements", "ceux qui ont des caleçons en mode ventilation"],
+      ["Pote", "Est-ce le genre à te dire « je te garde le secret » et à tout balancer à sa moitié 2 minutes plus tard ?", "ceux qui gardent vraiment une confidence", "ceux qui font du renseignement conjugal"],
+      ["Ambiance", "A-t-il l’air de ruiner un silence gênant en lâchant une anecdote beaucoup trop personnelle ?", "ceux qui savent se taire au bon moment", "ceux qui parlent de leurs problèmes intimes à l’apéro"],
+      ["Radin", "Est-ce quelqu’un qui te demande si tu vas finir tes croûtes de pizza alors qu’il a déjà mangé la sienne ?", "ceux qui mangent leur propre assiette", "ceux qui font les poubelles de la table"],
+      ["Daron", "A-t-il l’air de crier « éteins la lumière, c’est pas Versailles ici » dès qu’il entre dans une pièce ?", "ceux qui ne flippent pas pour une ampoule LED", "ceux qui traquent chaque watt comme un psychopathe"],
+      ["Santé", "Est-ce le genre à fumer un paquet par jour mais à refuser le gluten « parce que c’est mauvais pour le corps » ?", "ceux qui sont logiques avec leur santé", "ceux qui sélectionnent leurs poisons"],
+      ["Réseaux", "A-t-il l’air de supprimer une photo si elle ne fait pas assez de likes au bout de 20 minutes ?", "ceux qui postent sans compter les cœurs", "ceux qui font de la mendicité numérique"],
+      ["Boulot", "Est-ce la personne qui dit « je te rappelle dans 5 min » et ne te rappelle jamais de ta vie ?", "ceux qui tiennent leurs promesses au téléphone", "ceux qui te laissent en attente jusqu’à la retraite"],
+      ["Alcool", "A-t-il l’air de devenir ultra agressif dès qu’il dépasse le deuxième verre de rosé ?", "ceux qui ont l’alcool joyeux", "ceux qui cherchent la bagarre pour un regard"],
+      ["Crado", "Est-ce le genre à ne jamais laver sa gourde d’eau et à trouver que ça a « un petit goût » ?", "ceux qui lavent leur gourde régulièrement", "ceux qui cultivent des champignons dans leur sac"],
+      ["Séduction", "A-t-il l’air d’envoyer des photos de lui torse nu alors que personne n’a rien demandé ?", "ceux qui attendent le consentement", "ceux qui se croient sur un catalogue"],
+      ["Amour", "Est-ce quelqu’un qui dit « je t’aime » au bout de 4 jours et qui disparaît au bout de deux semaines ?", "ceux qui prennent le temps de connaître les gens", "ceux qui font du love bombing express"],
+      ["Triche", "A-t-il l’air de faire un scandale quand il perd à un jeu de société pour enfants ?", "ceux qui savent perdre avec le sourire", "ceux qui renversent le plateau de Monopoly"],
+      ["Honte", "Est-ce le genre à marcher dans une crotte de chien et à faire semblant de rien en entrant chez les gens ?", "ceux qui regardent leurs semelles", "ceux qui parfument le tapis du salon"],
+      ["Argent", "A-t-il l’air de jouer au millionaire devant ses potes alors qu’il est à découvert le 6 du mois ?", "ceux qui vivent selon leurs moyens", "ceux qui flambent à crédit pour impressionner"],
+      ["Faux-cul", "Est-ce la personne qui commente « trop belle ma vie » sur la photo de quelqu’un qu’elle déteste ?", "ceux qui ne commentent que si c’est sincère", "ceux qui font de l’hypocrisie 2.0"],
+      ["Bouffe", "A-t-il l’air de boire directement au goulot de la bouteille de lait et de la remettre au frigo ?", "ceux qui utilisent un verre", "ceux qui contaminent le petit-déjeuner"],
+      ["Sexe", "Est-ce le genre à raconter ses exploits au lit en exagérant la durée par quatre ?", "ceux qui restent discrets sur leur vie intime", "ceux qui se prennent pour des légendes du porno"],
+      ["Stress", "A-t-il l’air de paniquer complètement si son téléphone tombe en dessous de 25 % de batterie ?", "ceux qui vivent très bien sans écran", "ceux qui demandent un chargeur comme de la drogue"],
+      ["Gêne", "Est-ce quelqu’un qui applaudit quand l’avion atterrit en faisant un high-five à son voisin ?", "ceux qui restent dignes à l’atterrissage", "ceux qui traitent un vol Ryanair comme un concert"],
+      ["Jugement", "A-t-il l’air de te juger silencieusement sur ton salaire dès que tu parles de ton métier ?", "ceux qui s’en fichent de ce que tu gagnes", "ceux qui te classent en fonction de ton relevé bancaire"],
+      ["Trash", "Est-ce le genre à pisser dans la douche en se disant « ça économise de l’eau » ?", "ceux qui utilisent les toilettes comme tout le monde", "ceux qui transforment le bac en urinoir écologique"],
+      ["Couple", "A-t-il l’air de vouloir changer tout chez son partenaire dès le premier mois ?", "ceux qui acceptent l’autre comme il est", "ceux qui prennent un humain pour un chantier"],
+      ["Soirée", "Est-ce la personne qui casse toujours un verre ou un meuble à chaque fête où elle est invitée ?", "ceux qui sont un minimum adroits", "ceux qui coûtent plus cher en caution qu’en apéro"],
+      ["Radin", "A-t-il l’air de commander le plat le plus cher quand on partage la note et le moins cher quand il paie seul ?", "ceux qui sont réglos à table", "ceux qui profitent de la table commune"],
+      ["Ego", "Est-ce le genre à couper la parole pour dire « moi c’est pire » dès que quelqu’un se plaint ?", "ceux qui écoutent vraiment les problèmes des autres", "ceux qui transforment la douleur en compétition"],
+      ["Mensonges", "A-t-il l’air d’inventer qu’il parle couramment anglais alors qu’il connaît juste « yes » et « thank you » ?", "ceux qui assument leur niveau", "ceux qui transpirent dès qu’un touriste parle"],
+      ["Boulot", "Est-ce quelqu’un qui fait semblant de taper super vite sur son clavier quand le chef passe derrière ?", "ceux qui assument leurs pauses", "ceux qui écrivent des mails vides pour le spectacle"],
+      ["Hygiène", "A-t-il l’air de remettre un t-shirt mouillé de sueur en mettant du déo par-dessus ?", "ceux qui prennent une vraie douche", "ceux qui font des cocktails chimiques sous les bras"],
+      ["Toxique", "Est-ce le genre à te dire « c’était pour rire, t’as pas d’humour » juste après t’avoir insulté ?", "ceux qui savent blaguer sans humilier", "ceux qui cachent leur méchanceté derrière des blagues"],
+      ["Pote", "A-t-il l’air d’oublier ton anniversaire chaque année mais d’exiger un cadeau énorme pour le sien ?", "ceux qui pensent aux autres autant qu’à eux", "ceux qui attendent le virement annuel"],
+      ["Crado", "Est-ce la personne qui fait tomber un bout de bouffe par terre et qui le mange même après 15 secondes ?", "ceux qui connaissent les bactéries", "ceux qui testent leur système immunitaire sur le carrelage"],
+      ["Amour", "A-t-il l’air de rester avec quelqu’un juste parce qu’il a la flemme de déménager ?", "ceux qui restent par amour", "ceux qui sont en couple pour le bail"],
+      ["Flemme", "Est-ce le genre à ne pas répondre à un message pendant 6 jours et à dire « j’ai pas vu » ?", "ceux qui répondent en temps normal", "ceux qui te laissent en vu dans leur tête"],
+      ["Alcool", "A-t-il l’air d’envoyer des messages inintelligibles à son patron après un afterwork trop arrosé ?", "ceux qui bloquent leur téléphone en soirée", "ceux qui risquent le licenciement à chaque pinte"],
+      ["Réseaux", "Est-ce quelqu’un qui filme tout le concert avec son téléphone pour ne jamais regarder la vidéo ?", "ceux qui profitent du moment présent", "ceux qui bouchent la vue de tout le monde"],
+      ["Style", "A-t-il l’air d’avoir une coupe de cheveux qu’il regrette depuis au moins quatre mois ?", "ceux qui vont chez un bon coiffeur", "ceux qui attendent désespérément que ça repousse"],
+      ["Argent", "Est-ce le genre à te vendre un vieux truc cassé sur Leboncoin en disant « comme neuf » ?", "ceux qui sont honnêtes sur l’état des objets", "ceux qui arnaquent les inconnus pour 15 €"],
+      ["Daron", "A-t-il l’air de dire « à mon époque c’était mieux » pour absolument tout ?", "ceux qui vivent avec leur temps", "ceux qui sont coincés en 1998"],
+      ["Voisin", "Est-ce la personne qui déplace ses meubles à minuit tous les soirs sans aucune raison ?", "ceux qui vivent silencieusement", "ceux qui font du bricolage nocturne"],
+      ["Séduction", "A-t-il l’air de parler que de lui pendant tout le premier rendez-vous et de dire « ça s’est super bien passé » ?", "ceux qui posent des questions à l’autre", "ceux qui font un monologue de deux heures"],
+      ["Sexe", "Est-ce le genre à avoir une playlist « romantique » tellement ringarde qu’elle casse toute l’ambiance ?", "ceux qui savent choisir la musique", "ceux qui mettent du saxo des années 80 au lit"],
+      ["Honte", "A-t-il l’air de raconter une blague hyper raciste ou sexiste en regardant si tout le monde rit ?", "ceux qui ont un minimum de bon sens", "ceux qui plombent la salle en deux secondes"],
+      ["Bouffe", "Est-ce la personne qui refuse de goûter un plat mais qui assure que « c’est dégueulasse » ?", "ceux qui goûtent avant de juger", "ceux qui ont un palais d’enfant de quatre ans"],
+      ["Caractère", "A-t-il l’air de prendre le volant en insultant tous les autres conducteurs de « gros cons » ?", "ceux qui restent calmes sur la route", "ceux qui se transforment en hooligan au feu rouge"],
+      ["Triche", "Est-ce le genre à frauder le métro alors qu’il gagne très bien sa vie ?", "ceux qui paient leur ticket", "ceux qui jouent les rebelles pour 2,15 €"],
+      ["Cadeau", "A-t-il l’air de venir en soirée avec une bouteille d’alcool dégueulasse à 4 € et de boire le bon vin des autres ?", "ceux qui ramènent quelque chose de buvable", "ceux qui pratiquent l’échange inégal"],
+      ["Santé", "Est-ce quelqu’un qui dit « j’ai mal au dos » mais qui passe 10 heures par jour avachi comme une crevette ?", "ceux qui font attention à leur posture", "ceux qui s’auto-détruisent dans le canapé"],
+      ["Pognon", "A-t-il l’air d’attendre les soldes pour acheter un truc dont il n’a absolument pas besoin ?", "ceux qui achètent utile", "ceux qui se font avoir par un faux « -50 % »"],
+      ["Secret", "Est-ce le genre à avoir un historique internet qu’il faudrait brûler avant sa mort ?", "ceux qui n’ont rien à cacher sur Google", "ceux qui supplient un pote d’effacer leur PC"],
+      ["Soirée", "A-t-il l’air de boire le fond des verres des autres en fin de soirée quand y’a plus rien ?", "ceux qui s’arrêtent quand la bouteille est vide", "ceux qui font le ramassage des restes"],
+      ["Faux-cul", "Est-ce la personne qui te critique dans ton dos et qui te demande un service le lendemain ?", "ceux qui ont un minimum de dignité", "ceux qui n’ont absolument aucune race"],
+      ["Culture", "A-t-il l’air de te corriger sur une faute d’orthographe en plein milieu d’une dispute sérieuse ?", "ceux qui se concentrent sur le fond", "ceux qui font les profs de français frustrés"],
+      ["Hygiène", "Est-ce le genre à utiliser le même coton-tige des deux côtés pour les deux oreilles ?", "ceux qui sont propres", "ceux qui font de l’économie sur le cérumen"],
+      ["Toxique", "A-t-il l’air de faire culpabiliser ses potes dès qu’ils sortent sans lui ?", "ceux qui laissent leurs amis avoir d’autres amis", "ceux qui exigent l’exclusivité amicale"],
+      ["Boulot", "Est-ce quelqu’un qui prend toujours les derniers croissants sans jamais en ramener le vendredi ?", "ceux qui ramènent leur tour", "ceux qui profitent de la viennoiserie gratuite"],
+      ["Amour", "A-t-il l’air de comparer son partenaire actuel à son ex toutes les deux phrases ?", "ceux qui vivent au présent", "ceux qui sont encore coincés dans le passé"],
+      ["Crado", "Est-ce le genre à dormir avec ses chaussures ou ses chaussettes sales sous la couette ?", "ceux qui enlèvent leurs fringues de la rue", "ceux qui ramènent le trottoir dans le lit"],
+      ["Réseaux", "A-t-il l’air de se plaindre de sa vie en story pour que les gens lui demandent « ça va ? » ?", "ceux qui parlent directement à leurs proches", "ceux qui font du teasing sur leur déprime"],
+      ["Voiture", "Est-ce la personne qui roule en collant le pare-chocs de devant puis s’étonne quand ça freine ?", "ceux qui gardent leurs distances de sécurité", "ceux qui veulent fusionner avec la voiture de devant"],
+      ["Gêne", "A-t-il l’air d’aller aux toilettes chez quelqu’un et de boucher la cuvette en priant pour disparaître ?", "ceux qui savent se servir d’une brosse", "ceux qui laissent une scène de crime derrière eux"],
+      ["Ego", "Est-ce le genre à penser que tout le monde le regarde quand il entre dans un bar ?", "ceux qui savent que tout le monde s’en fout", "ceux qui se croient le personnage principal"],
+      ["Sexe", "A-t-il l’air de confondre un film pour adultes avec la vraie vie ?", "ceux qui savent faire la différence", "ceux qui attendent un scénario absurde"],
+      ["Radin", "Est-ce quelqu’un qui te demande la moitié de l’essence pour un trajet de 8 kilomètres ?", "ceux qui dépannent sans faire de facture", "ceux qui font le taxi clandestin"],
+      ["Mensonges", "A-t-il l’air d’avoir déjà dit « je t’adore » à quelqu’un dont il ne se souvenait pas du prénom ?", "ceux qui retiennent les prénoms", "ceux qui font semblant de reconnaître tout le monde"],
+      ["Trash", "Est-ce le genre à se ronger les ongles de pied ou à se curer le nez au feu rouge ?", "ceux qui se nettoient en privé", "ceux qui offrent un spectacle gratuit aux autres voitures"],
+      ["Ambiance", "A-t-il l’air de sortir son téléphone sous la table pendant tout le repas de groupe ?", "ceux qui participent à la conversation", "ceux qui viennent juste pour le Wi-Fi et la bouffe"],
+      ["Pote", "Est-ce la personne qui disparaît dès qu’elle est en couple et revient pleurer dès que c’est fini ?", "ceux qui restent là pour leurs amis", "ceux qui utilisent leurs potes comme roue de secours"],
+      ["Jugement", "A-t-il l’air de dire « moi je ferais pas ça » avec un petit sourire suffisant ?", "ceux qui respectent les choix des autres", "ceux qui donnent des leçons de vie non demandées"],
+      ["Flemme", "Est-ce le genre à attendre le dernier moment possible pour payer ses factures ou faire ses papiers ?", "ceux qui gèrent leur administratif à l’heure", "ceux qui vivent avec des rappels de majoration"],
+      ["Alcool", "A-t-il l’air de dire « j’ai plus jamais envie de boire » tous les dimanches matins et de remettre ça le jeudi ?", "ceux qui connaissent leurs limites", "ceux qui oublient leur gueule de bois en 4 jours"],
+      ["Final", "Est-ce clairement la personne que tu virerais en premier de l’île déserte pour préserver la paix mondiale ?", "ceux qui seraient utiles en survie", "ceux qui finiraient sur un radeau tout seuls"]
     ];
     const ALL_CARD_IDS = Array.from({ length: 100 }, (_, i) => `P${String(i + 1).padStart(2, "0")}`);
+    const MAX_ROUNDS = 20;
     const DEFAULT_SHEETS = [
       "15.png", "14.png", "13.png",
       "12.jpeg", "11.jpeg", "10.jpeg",
@@ -389,7 +490,15 @@
     }
     function renderPlayers() {
       const badge = $("roundNumberBadge");
-      if (badge) badge.textContent = `Manche ${state.round}`;
+      if (badge) badge.textContent = `Manche ${state.round} / ${MAX_ROUNDS}`;
+      const btnNextRound = $("btnPassMystery");
+      if (btnNextRound) {
+        const isLastRound = state.round >= MAX_ROUNDS;
+        btnNextRound.disabled = isLastRound;
+        btnNextRound.classList.toggle("opacity-50", isLastRound);
+        btnNextRound.classList.toggle("cursor-not-allowed", isLastRound);
+        btnNextRound.textContent = isLastRound ? "Limite atteinte (20)" : "Nouvelle manche";
+      }
       const btnMystery = $("btnOpenMystery");
       if (btnMystery) {
         btnMystery.disabled = state.mysteryUsedThisRound;
@@ -610,7 +719,7 @@
     function handleSheetFiles(files) {
       const list = Array.from(files || []).filter(f => f.type.startsWith("image/"));
       if (!list.length) return;
-      let nextIdx = 0;
+      const allSlices = [];
       let loaded = 0;
       list.forEach((file) => {
         const reader = new FileReader();
@@ -620,16 +729,17 @@
             const cols = img.naturalWidth >= img.naturalHeight * 1.6 ? 5 : 4;
             const rows = 2;
             const slices = sliceSpriteSheet(img, cols, rows);
-            slices.forEach((dataUrl) => {
-              if (nextIdx < ALL_CARD_IDS.length) {
-                state.customSprites[ALL_CARD_IDS[nextIdx]] = dataUrl;
-                nextIdx++;
-              }
-            });
+            slices.forEach((dataUrl) => allSlices.push(dataUrl));
             loaded++;
-            if (loaded === list.length) {
+            if (loaded === list.length && allSlices.length > 0) {
+              ALL_CARD_IDS.forEach((id, idx) => {
+                state.customSprites[id] = allSlices[idx % allSlices.length];
+              });
+              state.cards.forEach((c, idx) => {
+                state.customSprites[c.id] = allSlices[idx % allSlices.length];
+              });
               renderGrid();
-              showToast(`${nextIdx} cartes importées !`);
+              showToast(`${allSlices.length} personnages importés et répartis sur toutes les cartes !`);
             }
           };
           img.src = ev.target.result;
@@ -669,9 +779,13 @@
         } else if (state.interactMode === "accuse") {
           if (c.id === state.mysteryCardId) {
             showToast(`WINNER pour ${state.pseudo || "le groupe"} — GAME OVER pour le Mystère !`);
-            state.round += 1;
-            state.mysteryUsedThisRound = false;
-            state.cards = pickDeck(state.cardCount);
+            if (state.round >= MAX_ROUNDS) {
+              showToast(`Fin de la partie : 20/${MAX_ROUNDS} manches jouées !`);
+            } else {
+              state.round += 1;
+              state.mysteryUsedThisRound = false;
+              state.cards = pickDeck(state.cardCount);
+            }
           } else {
             c.flipped = true;
             showToast("Raté !");
@@ -695,7 +809,17 @@
       $("btnAnswerYes").addEventListener("click", () => ans(true));
       $("btnAnswerNo").addEventListener("click", () => ans(false));
       $("btnNextQuestion").addEventListener("click", () => { state.questionIndex = (state.questionIndex + 1) % QUESTIONS.length; renderQuestion(); });
-      $("btnPassMystery").addEventListener("click", () => { state.round += 1; state.mysteryUsedThisRound = false; state.cards = pickDeck(state.cardCount); renderAll(); broadcast({ type: "sync_state", payload: snapshotForSync() }); });
+      $("btnPassMystery").addEventListener("click", () => {
+        if (state.round >= MAX_ROUNDS) {
+          showToast(`Limite atteinte : ${MAX_ROUNDS} manches maximum !`);
+          return;
+        }
+        state.round += 1;
+        state.mysteryUsedThisRound = false;
+        state.cards = pickDeck(state.cardCount);
+        renderAll();
+        broadcast({ type: "sync_state", payload: snapshotForSync() });
+      });
       $("btnOpenSetup").addEventListener("click", () => $("setupModal").classList.remove("hidden"));
       $("btnCloseSetup").addEventListener("click", () => $("setupModal").classList.add("hidden"));
       $("btnOpenRules").addEventListener("click", () => $("rulesModal").classList.remove("hidden"));
@@ -725,6 +849,7 @@
         state.cardCount = parseInt($("selectCardCount").value, 10) || 16;
         state.screenMode = $("selectScreenMode").value;
         state.players = [{ id: state.clientId, name: state.pseudo, isRobot: false, score: 0, ready: state.ready }];
+        state.round = 1;
         state.cards = pickDeck(state.cardCount);
         state.mysteryCardId = state.cards[0]?.id || "P01";
         state.mysteryUsedThisRound = false;
@@ -764,7 +889,6 @@
       renderAll();
       loadDefaultSheets();
 
-      // Auto-connexion si le lien contient #cfg=... ou sinon config par défaut intégrée
       if (window.location.hash && window.location.hash.includes("cfg=")) {
         try {
           const b64 = window.location.hash.split("cfg=")[1].split("&")[0].replace(/-/g, "+").replace(/_/g, "/");
